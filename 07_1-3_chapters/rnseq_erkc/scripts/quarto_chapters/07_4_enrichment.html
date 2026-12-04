@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.56">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>23&nbsp; Functional Interpretation – ISG 5311 - Genomic Data Analysis in Practice</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../08_0_writing.html" rel="next">
+<link href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_3_differential_expression.html" rel="prev">
+<script src="../../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../../../../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../../../../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../07_0_statistical_analysis_2.html">Statistical Analysis II: Differential expression analysis</a></li><li class="breadcrumb-item"><a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_4_enrichment.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Functional Interpretation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../../">ISG 5311 - Genomic Data Analysis in Practice</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../01_0_IntroToLinux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intro to Linux and Bash</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../01_1_setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Getting Connected</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../01_2_gettingstarted.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting Started with Linux</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../01_3_morelinux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Working with Files</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../02_0_HPCandSLURM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HPC and SLURM</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../02_1_scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Scripts and putting it all together</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../02_2_hpc_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">SLURM: the job scheduler</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../02_3_software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Data Storage and Software on HPC</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../02_4_bonus_ssh.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bonus: Making it easier to log in to the cluster</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../02_5_bonus_bashrc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Bonus: Customizing your shell</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../03_0_sequencing_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sequencing Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../03_1_seqdata_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">High-throughput sequencing data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../03_2_platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sequencing platforms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../03_3_QC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Sequence QC</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../04_0_measuring_expression_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Measuring Gene Expression I</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../04_1_rnaseq_overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Overview of differential expression with RNA-seq</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../04_2_project_organization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Project Organization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../04_3_retrieving_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Retrieving data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../04_4_alignment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Reference Alignment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../04_5_quantification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Expression Quantification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../06_0_statistical_analysis_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical Analysis I: R and RStudio</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../06_1_stats_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Getting to Know R and RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../06_2_baseRswirl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Base R with Swirl</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../06_3_tidyverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">R and the Tidyverse</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../07_0_statistical_analysis_2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statistical Analysis II: Differential expression analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_1_overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Overview</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_2_count_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Count Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_3_differential_expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Differential Expression Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_4_enrichment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Functional Interpretation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../08_0_writing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Writing Reports</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../08_1_writing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Writing documents in Quarto</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#functional-annotation" id="toc-functional-annotation" class="nav-link active" data-scroll-target="#functional-annotation"><span class="header-section-number">23.1</span> Functional annotation</a>
+  <ul class="collapse">
+  <li><a href="#the-gene-ontology" id="toc-the-gene-ontology" class="nav-link" data-scroll-target="#the-gene-ontology"><span class="header-section-number">23.1.1</span> The Gene Ontology</a></li>
+  </ul></li>
+  <li><a href="#retrieving-functional-annotations" id="toc-retrieving-functional-annotations" class="nav-link" data-scroll-target="#retrieving-functional-annotations"><span class="header-section-number">23.2</span> Retrieving functional annotations</a>
+  <ul class="collapse">
+  <li><a href="#setting-up-a-biomart-dataset" id="toc-setting-up-a-biomart-dataset" class="nav-link" data-scroll-target="#setting-up-a-biomart-dataset"><span class="header-section-number">23.2.1</span> Setting up a biomaRt dataset</a></li>
+  <li><a href="#querying-the-biomart-dataset" id="toc-querying-the-biomart-dataset" class="nav-link" data-scroll-target="#querying-the-biomart-dataset"><span class="header-section-number">23.2.2</span> Querying the biomaRt dataset</a></li>
+  </ul></li>
+  <li><a href="#trolling-through-our-gene-list" id="toc-trolling-through-our-gene-list" class="nav-link" data-scroll-target="#trolling-through-our-gene-list"><span class="header-section-number">23.3</span> Trolling through our gene list</a></li>
+  <li><a href="#enrichment-analysis" id="toc-enrichment-analysis" class="nav-link" data-scroll-target="#enrichment-analysis"><span class="header-section-number">23.4</span> Enrichment analysis</a>
+  <ul class="collapse">
+  <li><a href="#over-representation-analysis" id="toc-over-representation-analysis" class="nav-link" data-scroll-target="#over-representation-analysis"><span class="header-section-number">23.4.1</span> Over-representation analysis</a></li>
+  <li><a href="#gene-set-enrichment-analysis" id="toc-gene-set-enrichment-analysis" class="nav-link" data-scroll-target="#gene-set-enrichment-analysis"><span class="header-section-number">23.4.2</span> Gene-set enrichment analysis</a></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><span class="header-section-number">23.4.3</span> Visualization</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../07_0_statistical_analysis_2.html">Statistical Analysis II: Differential expression analysis</a></li><li class="breadcrumb-item"><a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_4_enrichment.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Functional Interpretation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Functional Interpretation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<table class="caption-top table">
+<colgroup>
+<col style="width: 100%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Learning Objectives:</strong></td>
+</tr>
+<tr class="even">
+<td>Conduct gene set enrichment analysis.</td>
+</tr>
+<tr class="odd">
+<td>Conduct overrepresentation analysis.</td>
+</tr>
+<tr class="even">
+<td>Visualize results of GSEA and ORA.</td>
+</tr>
+</tbody>
+</table>
+<p>We’ve conducted a differential expression analysis and gotten log2 fold changes and adjusted p-values for our genes. We’ve interpreted the results in the absence of any knowledge of what those genes are. This is a useful way to approach some types of studies, particularly when it’s not clear yet even in the broad sense how the study subjects respond to experimental factors. But we definitely would like to investigate in more detail, with the goal of understanding biological processes that are involved in the response we see.</p>
+<p>Continue building your script from the previous two chapters. This chapter assumes you’ve got the variables created previously in your environment. Restart your RStudio session without saving anything, though, and execute everything up until now. Sort out any errors before moving forward.</p>
+<section id="functional-annotation" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="functional-annotation"><span class="header-section-number">23.1</span> Functional annotation</h2>
+<p>To accomplish our goal, we need a <strong>functional annotation</strong>.</p>
+<p>We discussed this briefly before, but to reiterate: our GFF/GTF files are <em>structural</em> annotations. They tell us where gene features are, but not necessarily what the genes are let alone what they do. To gain that understanding, we need a <em>functional annotation</em>. Functional annotation is a generic term that can refer to any type of functional information. In this course we’ll focus on using <a href="https://geneontology.org">Gene Ontology</a> terms that have been applied to the genes in our structural annotation.</p>
+<section id="the-gene-ontology" class="level3" data-number="23.1.1">
+<h3 data-number="23.1.1" class="anchored" data-anchor-id="the-gene-ontology"><span class="header-section-number">23.1.1</span> The Gene Ontology</h3>
+<p>The Gene Ontology is a controlled vocabulary that can be used to describe gene features. The ontology has three term categories:</p>
+<ol type="1">
+<li>Cellular component</li>
+<li>Molecular function</li>
+<li>Biological process.</li>
+</ol>
+<p>All terms used to describe gene products fall in one of these three categories. GO terms within these categories are linked in network (a <a href="https://en.wikipedia.org/wiki/Directed_acyclic_graph"><em>directed acyclic graph</em></a>). Terms are assigned numeric levels, and the higher the number, the more specific the term. Parent terms have lower numeric levels, and are more broadly applicable. For a concrete example, see the page for <a href="https://amigo.geneontology.org/amigo/term/GO:0005996">GO:0005996</a>, “monosaccharide metabolic process”. Click the tab for “Inferred Tree View”. This will show you the parent and child terms associated with this term. If you click the “Graph View” tab, and the “OLSVIS (interactive)”, you will be able to see the directed acyclic graph that unites this term with its parent and child terms.</p>
+<p>The GO consortium maintains these terms, and updates their relationships, but it does not <em>apply</em> them. How are terms applied to genes? Typically by research groups. For model systems like human, mouse and various <em>Drosophila</em> species, many terms will be applied based on experimental evidence that the term is relevant. Rigorous annotations like these can also include links to published research that supports the application of the term. For many non-model systems, terms are applied based on the evolutionary relationships or structural or sequence similarity of focal genes to annotated genes in model systems.</p>
+<p>The latter is the case for <em>Fundulus heteroclitus</em>. We got our structural annotation from ENSEMBL, which has also produced a functional annotation. We’re going to query the ENSEMBL database below to retrieve putative gene names and GO terms for our annotated gene features.</p>
+</section>
+</section>
+<section id="retrieving-functional-annotations" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="retrieving-functional-annotations"><span class="header-section-number">23.2</span> Retrieving functional annotations</h2>
+<p>Here we’re going to pull functional annotation information from <a href="https://useast.ensembl.org/index.html">ENSEMBL</a>. It’s a very easy way to get the information we need. If you were working on a model vertebrate, you could also use ENSEMBL, but there are other sources of packaged annotation information as well.</p>
+<p>To get the annotation information from ENSEMBL, we’re going to use the package <a href="https://bioconductor.org/packages/release/bioc/html/biomaRt.html"><code>bioMaRt</code></a>. This package is a Bioconductor package, so you’ll need to install it accordingly. <a href="https://link.springer.com/article/10.1186/1471-2164-10-22">BioMart</a>, distinct from the R package, is a data management system that allows querying of biological databases. A few large databases use it, including ENSEMBL. The R package allows us to query ENSEMBL directly from within R. Follow along below, but there is also a detailed vignette <a href="https://bioconductor.org/packages/release/bioc/vignettes/biomaRt/inst/doc/accessing_ensembl.html">here</a>.</p>
+<section id="setting-up-a-biomart-dataset" class="level3" data-number="23.2.1">
+<h3 data-number="23.2.1" class="anchored" data-anchor-id="setting-up-a-biomart-dataset"><span class="header-section-number">23.2.1</span> Setting up a biomaRt dataset</h3>
+<p>The first thing we need to do is point to a version of the ensembl database we want to access. We’re working with v114. We can list the versions like this:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(biomaRt)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">listEnsemblArchives</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["date"],"name":[2],"type":["chr"],"align":["left"]},{"label":["url"],"name":[3],"type":["chr"],"align":["left"]},{"label":["version"],"name":[4],"type":["chr"],"align":["left"]},{"label":["current_release"],"name":[5],"type":["chr"],"align":["left"]}],"data":[{"1":"Ensembl GRCh37","2":"Feb 2014","3":"https://grch37.ensembl.org","4":"GRCh37","5":"","_rn_":"1"},{"1":"Ensembl 116","2":"Jun 2026","3":"https://jun2026.archive.ensembl.org","4":"116","5":"*","_rn_":"2"},{"1":"Ensembl 115","2":"Sep 2025","3":"https://sep2025.archive.ensembl.org","4":"115","5":"","_rn_":"3"},{"1":"Ensembl 114","2":"May 2025","3":"https://may2025.archive.ensembl.org","4":"114","5":"","_rn_":"4"},{"1":"Ensembl 113","2":"Oct 2024","3":"https://oct2024.archive.ensembl.org","4":"113","5":"","_rn_":"5"},{"1":"Ensembl 112","2":"May 2024","3":"https://may2024.archive.ensembl.org","4":"112","5":"","_rn_":"6"},{"1":"Ensembl 111","2":"Jan 2024","3":"https://jan2024.archive.ensembl.org","4":"111","5":"","_rn_":"7"},{"1":"Ensembl 110","2":"Jul 2023","3":"https://jul2023.archive.ensembl.org","4":"110","5":"","_rn_":"8"},{"1":"Ensembl 109","2":"Feb 2023","3":"https://feb2023.archive.ensembl.org","4":"109","5":"","_rn_":"9"},{"1":"Ensembl 108","2":"Oct 2022","3":"https://oct2022.archive.ensembl.org","4":"108","5":"","_rn_":"10"},{"1":"Ensembl 107","2":"Jul 2022","3":"https://jul2022.archive.ensembl.org","4":"107","5":"","_rn_":"11"},{"1":"Ensembl 106","2":"Apr 2022","3":"https://apr2022.archive.ensembl.org","4":"106","5":"","_rn_":"12"},{"1":"Ensembl 105","2":"Dec 2021","3":"https://dec2021.archive.ensembl.org","4":"105","5":"","_rn_":"13"},{"1":"Ensembl 104","2":"May 2021","3":"https://may2021.archive.ensembl.org","4":"104","5":"","_rn_":"30"},{"1":"Ensembl 103","2":"Feb 2021","3":"https://feb2021.archive.ensembl.org","4":"103","5":"","_rn_":"31"},{"1":"Ensembl 102","2":"Nov 2020","3":"https://nov2020.archive.ensembl.org","4":"102","5":"","_rn_":"32"},{"1":"Ensembl 101","2":"Aug 2020","3":"https://aug2020.archive.ensembl.org","4":"101","5":"","_rn_":"33"},{"1":"Ensembl 100","2":"Apr 2020","3":"https://apr2020.archive.ensembl.org","4":"100","5":"","_rn_":"34"},{"1":"Ensembl 99","2":"Jan 2020","3":"https://jan2020.archive.ensembl.org","4":"99","5":"","_rn_":"35"},{"1":"Ensembl 98","2":"Sep 2019","3":"https://sep2019.archive.ensembl.org","4":"98","5":"","_rn_":"36"},{"1":"Ensembl 97","2":"Jul 2019","3":"https://jul2019.archive.ensembl.org","4":"97","5":"","_rn_":"37"},{"1":"Ensembl 96","2":"Apr 2019","3":"https://apr2019.archive.ensembl.org","4":"96","5":"","_rn_":"38"},{"1":"Ensembl 95","2":"Jan 2019","3":"https://jan2019.archive.ensembl.org","4":"95","5":"","_rn_":"39"},{"1":"Ensembl 94","2":"Oct 2018","3":"https://oct2018.archive.ensembl.org","4":"94","5":"","_rn_":"40"},{"1":"Ensembl 93","2":"Jul 2018","3":"https://jul2018.archive.ensembl.org","4":"93","5":"","_rn_":"41"},{"1":"Ensembl 92","2":"Apr 2018","3":"https://apr2018.archive.ensembl.org","4":"92","5":"","_rn_":"42"},{"1":"Ensembl 91","2":"Dec 2017","3":"https://dec2017.archive.ensembl.org","4":"91","5":"","_rn_":"43"},{"1":"Ensembl 90","2":"Aug 2017","3":"https://aug2017.archive.ensembl.org","4":"90","5":"","_rn_":"44"},{"1":"Ensembl 89","2":"May 2017","3":"https://may2017.archive.ensembl.org","4":"89","5":"","_rn_":"45"},{"1":"Ensembl 88","2":"Mar 2017","3":"https://mar2017.archive.ensembl.org","4":"88","5":"","_rn_":"46"},{"1":"Ensembl 87","2":"Dec 2016","3":"https://dec2016.archive.ensembl.org","4":"87","5":"","_rn_":"47"},{"1":"Ensembl 86","2":"Oct 2016","3":"https://oct2016.archive.ensembl.org","4":"86","5":"","_rn_":"48"},{"1":"Ensembl 80","2":"May 2015","3":"https://may2015.archive.ensembl.org","4":"80","5":"","_rn_":"14"},{"1":"Ensembl 77","2":"Oct 2014","3":"https://oct2014.archive.ensembl.org","4":"77","5":"","_rn_":"15"},{"1":"Ensembl 75","2":"Feb 2014","3":"https://feb2014.archive.ensembl.org","4":"75","5":"","_rn_":"16"},{"1":"Ensembl 54","2":"May 2009","3":"https://may2009.archive.ensembl.org","4":"54","5":"","_rn_":"17"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>We can see the url for v114 is <code>https://may2025.archive.ensembl.org</code>. Each ENSEMBL archive actually contains several databases, or “marts”. We can list them like this:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this code isn't being run here because of connectivity issues at the time of compilation. </span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ensemblhost <span class="ot">&lt;-</span> <span class="st">"https://may2025.archive.ensembl.org"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">listMarts</span>(<span class="at">host=</span>ensemblhost)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>We want the gene database, so we’re going to select it:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># there are two ways to do this. occasionally one will have connectivity issues. </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># mart &lt;- useMart(biomart="ENSEMBL_MART_ENSEMBL", host=ensemblhost)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># mart &lt;- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", mirror = "useast")</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># select a mirror: 'www', 'uswest', 'useast', 'asia'</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ensemblhost <span class="ot">&lt;-</span> <span class="st">"https://may2025.archive.ensembl.org"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>mart <span class="ot">&lt;-</span> <span class="fu">useMart</span>(<span class="at">biomart =</span> <span class="st">"ENSEMBL_MART_ENSEMBL"</span>, <span class="at">host=</span>ensemblhost)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Within each database are datasets centered on each species. You can list them with <code>listDatasets(mart)</code>, but there are 214, so we won’t write them all out here:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">listDatasets</span>(mart) <span class="sc">%&gt;%</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["dataset"],"name":[1],"type":["I<chr>"],"align":["right"]},{"label":["description"],"name":[2],"type":["I<chr>"],"align":["right"]},{"label":["version"],"name":[3],"type":["I<chr>"],"align":["right"]}],"data":[{"1":"abrachyrhynchus_gene_ensembl","2":"Pink-footed goose genes (ASM259213v1)","3":"ASM259213v1","_rn_":"1"},{"1":"acalliptera_gene_ensembl","2":"Eastern happy genes (fAstCal1.3)","3":"fAstCal1.3","_rn_":"2"},{"1":"acarolinensis_gene_ensembl","2":"Green anole genes (AnoCar2.0v2)","3":"AnoCar2.0v2","_rn_":"3"},{"1":"acchrysaetos_gene_ensembl","2":"Golden eagle genes (bAquChr1.2)","3":"bAquChr1.2","_rn_":"4"},{"1":"acitrinellus_gene_ensembl","2":"Midas cichlid genes (Midas_v5)","3":"Midas_v5","_rn_":"5"},{"1":"amelanoleuca_gene_ensembl","2":"Giant panda genes (ASM200744v2)","3":"ASM200744v2","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>We can look through them, or search the descriptions for our species:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">searchDatasets</span>(mart,<span class="at">pattern=</span><span class="st">"heteroclitus"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["dataset"],"name":[1],"type":["I<chr>"],"align":["right"]},{"label":["description"],"name":[2],"type":["I<chr>"],"align":["right"]},{"label":["version"],"name":[3],"type":["I<chr>"],"align":["right"]}],"data":[{"1":"fheteroclitus_gene_ensembl","2":"Mummichog genes (Fundulus_heteroclitus-3.0.2)","3":"Fundulus_heteroclitus-3.0.2","_rn_":"69"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Now we can create an object for our dataset.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># again,there can be connectivity issues, so there are two ways to do this:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># store dataset name</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># killidata &lt;- searchDatasets(mart,pattern="heteroclitus")[1,1]</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># select a mirror: 'www', 'uswest', 'useast', 'asia'</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># killi_mart &lt;- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", dataset = killidata, mirror = "useast")</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># store dataset name</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># killidata &lt;- searchDatasets(mart,pattern="heteroclitus")[1,1]</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># create dataset object</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># killi_mart &lt;- useMart(biomart = "ENSEMBL_MART_ENSEMBL", host = ensemblhost, dataset = killidata)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># store dataset name</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>killidata <span class="ot">&lt;-</span> <span class="fu">searchDatasets</span>(mart,<span class="at">pattern=</span><span class="st">"heteroclitus"</span>)[<span class="dv">1</span>,<span class="dv">1</span>]</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># select a mirror: 'www', 'uswest', 'useast', 'asia'</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>killi_mart <span class="ot">&lt;-</span> <span class="fu">useMart</span>(<span class="at">biomart =</span> <span class="st">"ENSEMBL_MART_ENSEMBL"</span>, <span class="at">host =</span> ensemblhost, <span class="at">dataset =</span> killidata)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="querying-the-biomart-dataset" class="level3" data-number="23.2.2">
+<h3 data-number="23.2.2" class="anchored" data-anchor-id="querying-the-biomart-dataset"><span class="header-section-number">23.2.2</span> Querying the biomaRt dataset</h3>
+<p>In BioMart’s terminology, we have three factors we need to consider when making a query:</p>
+<ol type="1">
+<li>filters</li>
+<li>attributes</li>
+<li>values</li>
+</ol>
+<p>According to the vignette, “filters and values define restrictions on the query”. You can think of a filter as a column in a table, like “ENSEMBL gene ID”. You can think of values as the values in the cells of the column. To retrieve data you can provide a filter and the values that it can take on. To extract data about genes, we will provide ENSEMBL gene IDs, but there are many other filters. To see them all, try <code>listFilters(killi_mart)</code>. You could extract all genes on a given set of chromosome/scaffold, all genes tagged with a list of GO terms, or even provide a list of genes from another species in the database and extract their orthologs.</p>
+<p>Attributes are similar to filters, except that these are the data we wish to retrieve. To see available attributes, try <code>listAttributes(killi_mart)</code>.</p>
+<p>We can search filters and attributes:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">searchAttributes</span>(<span class="at">mart =</span> killi_mart, <span class="at">pattern =</span> <span class="st">"ensembl_gene_id"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["description"],"name":[2],"type":["chr"],"align":["left"]},{"label":["page"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"ensembl_gene_id","2":"Gene stable ID","3":"feature_page","_rn_":"1"},{"1":"ensembl_gene_id_version","2":"Gene stable ID version","3":"feature_page","_rn_":"2"},{"1":"ensembl_gene_id","2":"Gene stable ID","3":"structure","_rn_":"148"},{"1":"ensembl_gene_id_version","2":"Gene stable ID version","3":"structure","_rn_":"149"},{"1":"ensembl_gene_id","2":"Gene stable ID","3":"homologs","_rn_":"188"},{"1":"ensembl_gene_id_version","2":"Gene stable ID version","3":"homologs","_rn_":"189"},{"1":"ensembl_gene_id","2":"Gene stable ID","3":"sequences","_rn_":"2814"},{"1":"ensembl_gene_id_version","2":"Gene stable ID version","3":"sequences","_rn_":"2815"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">searchFilters</span>(<span class="at">mart =</span> killi_mart, <span class="at">pattern=</span><span class="st">"ensembl"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["name"],"name":[1],"type":["chr"],"align":["left"]},{"label":["description"],"name":[2],"type":["chr"],"align":["left"]}],"data":[{"1":"ensembl_gene_id","2":"Gene stable ID(s) [e.g. ENSFHEG00000000002]","_rn_":"32"},{"1":"ensembl_gene_id_version","2":"Gene stable ID(s) with version [e.g. ENSFHEG00000000002.1]","_rn_":"33"},{"1":"ensembl_transcript_id","2":"Transcript stable ID(s) [e.g. ENSFHET00000000002]","_rn_":"34"},{"1":"ensembl_transcript_id_version","2":"Transcript stable ID(s) with version [e.g. ENSFHET00000000002.1]","_rn_":"35"},{"1":"ensembl_peptide_id","2":"Protein stable ID(s) [e.g. ENSFHEP00000000002]","_rn_":"36"},{"1":"ensembl_peptide_id_version","2":"Protein stable ID(s) with version [e.g. ENSFHEP00000000002.1]","_rn_":"37"},{"1":"ensembl_exon_id","2":"Exon ID(s) [e.g. ENSFHEE00000000002]","_rn_":"38"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>We are going to extract attributes: gene names, inferred transcript length (longest per gene) and GO terms. We’re going to use the ENSEMBL gene ID as the filter, and pull the values from one of our results objects.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gene names and ts length</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ann <span class="ot">&lt;-</span> <span class="fu">getBM</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">filter=</span><span class="st">"ensembl_gene_id"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">value=</span><span class="fu">rownames</span>(kcdose),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">attributes=</span><span class="fu">c</span>(<span class="st">"ensembl_gene_id"</span>,<span class="st">"external_gene_name"</span>,<span class="st">"description"</span>,<span class="st">"transcript_length"</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">mart=</span>killi_mart</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># pick only the longest transcript for each gene ID</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>ann <span class="ot">&lt;-</span> <span class="fu">group_by</span>(ann, ensembl_gene_id) <span class="sc">%&gt;%</span> </span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(.,<span class="at">description=</span><span class="fu">unique</span>(description),<span class="at">external_gene_name=</span><span class="fu">unique</span>(external_gene_name),<span class="at">transcript_length=</span><span class="fu">max</span>(transcript_length)) <span class="sc">%&gt;%</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># get GO term info</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># each row is a single gene ID to GO ID mapping, so the table has many more rows than genes in the analysis</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>go_ann <span class="ot">&lt;-</span> <span class="fu">getBM</span>(</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">filter=</span><span class="st">"ensembl_gene_id"</span>,</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">value=</span><span class="fu">rownames</span>(kcdose),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">attributes=</span><span class="fu">c</span>(<span class="st">"ensembl_gene_id"</span>,<span class="st">"external_gene_name"</span>,<span class="st">"description"</span>,<span class="st">"go_id"</span>,<span class="st">"name_1006"</span>,<span class="st">"namespace_1003"</span>),</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">mart=</span>killi_mart</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The <code>ann</code> object is now a table with four columns:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ignore rows with empty gene descriptions</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">filter</span>(ann, description<span class="sc">!=</span><span class="st">""</span>) <span class="sc">%&gt;%</span> <span class="fu">head</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ensembl_gene_id"],"name":[1],"type":["chr"],"align":["left"]},{"label":["description"],"name":[2],"type":["chr"],"align":["left"]},{"label":["external_gene_name"],"name":[3],"type":["chr"],"align":["left"]},{"label":["transcript_length"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"ENSFHEG00000000007","2":"NADH dehydrogenase subunit 1 [Source:NCBI gene (formerly Entrezgene);Acc:7668434]","3":"ND1","4":"975","_rn_":"1"},{"1":"ENSFHEG00000000011","2":"NADH dehydrogenase subunit 2 [Source:NCBI gene (formerly Entrezgene);Acc:7668422]","3":"ND2","4":"1045","_rn_":"2"},{"1":"ENSFHEG00000000017","2":"cytochrome c oxidase subunit I [Source:NCBI gene (formerly Entrezgene);Acc:7668423]","3":"COX1","4":"1542","_rn_":"3"},{"1":"ENSFHEG00000000020","2":"cytochrome c oxidase subunit II [Source:NCBI gene (formerly Entrezgene);Acc:7668424]","3":"COX2","4":"691","_rn_":"4"},{"1":"ENSFHEG00000000022","2":"ATP synthase F0 subunit 8 [Source:NCBI gene (formerly Entrezgene);Acc:7668425]","3":"ATP8","4":"168","_rn_":"5"},{"1":"ENSFHEG00000000023","2":"ATP synthase F0 subunit 6 [Source:NCBI gene (formerly Entrezgene);Acc:7668426]","3":"ATP6","4":"684","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The go_ann object:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(go_ann)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ensembl_gene_id"],"name":[1],"type":["chr"],"align":["left"]},{"label":["external_gene_name"],"name":[2],"type":["chr"],"align":["left"]},{"label":["description"],"name":[3],"type":["chr"],"align":["left"]},{"label":["go_id"],"name":[4],"type":["chr"],"align":["left"]},{"label":["name_1006"],"name":[5],"type":["chr"],"align":["left"]},{"label":["namespace_1003"],"name":[6],"type":["chr"],"align":["left"]}],"data":[{"1":"ENSFHEG00000000003","2":"","3":"","4":"","5":"","6":"","_rn_":"1"},{"1":"ENSFHEG00000000005","2":"","3":"","4":"GO:0003735","5":"structural constituent of ribosome","6":"molecular_function","_rn_":"2"},{"1":"ENSFHEG00000000005","2":"","3":"","4":"GO:0005840","5":"ribosome","6":"cellular_component","_rn_":"3"},{"1":"ENSFHEG00000000007","2":"ND1","3":"NADH dehydrogenase subunit 1 [Source:NCBI gene (formerly Entrezgene);Acc:7668434]","4":"GO:0003954","5":"NADH dehydrogenase activity","6":"molecular_function","_rn_":"4"},{"1":"ENSFHEG00000000007","2":"ND1","3":"NADH dehydrogenase subunit 1 [Source:NCBI gene (formerly Entrezgene);Acc:7668434]","4":"GO:0009060","5":"aerobic respiration","6":"biological_process","_rn_":"5"},{"1":"ENSFHEG00000000007","2":"ND1","3":"NADH dehydrogenase subunit 1 [Source:NCBI gene (formerly Entrezgene);Acc:7668434]","4":"GO:0016020","5":"membrane","6":"cellular_component","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Column 4 is the GO term, column 5 is the description of the term, column 6 is the type of term.</p>
+</section>
+</section>
+<section id="trolling-through-our-gene-list" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="trolling-through-our-gene-list"><span class="header-section-number">23.3</span> Trolling through our gene list</h2>
+<p>We’re going to get to more comprehensive approaches in a moment, but it can be very helpful to start with a DE analysis by simply looking at the ranked list of genes and looking through the literature and some databases to learn about them. Depending on your prior knowledge of your system, or the genes involved, this could prove helpful.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add gene names to DE results</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>kcdose_shrink_ann <span class="ot">&lt;-</span> kcdose_shrink <span class="sc">%&gt;%</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="at">var =</span> <span class="st">"ensembl_gene_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(., ann) <span class="sc">%&gt;%</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="sc">-</span><span class="fu">abs</span>(log2FoldChange))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Joining with `by = join_by(ensembl_gene_id)`</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(kcdose_shrink_ann, <span class="at">n=</span><span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ensembl_gene_id"],"name":[1],"type":["chr"],"align":["left"]},{"label":["baseMean"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["log2FoldChange"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["lfcSE"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["pvalue"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["padj"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["description"],"name":[7],"type":["chr"],"align":["left"]},{"label":["external_gene_name"],"name":[8],"type":["chr"],"align":["left"]},{"label":["transcript_length"],"name":[9],"type":["int"],"align":["right"]}],"data":[{"1":"ENSFHEG00000010510","2":"2504.91429","3":"8.003751","4":"0.2554167","5":"8.262318e-217","6":"1.585374e-212","7":"cytochrome P450, family 1, subfamily A [Source:NCBI gene (formerly Entrezgene);Acc:105930482]","8":"cyp1a","9":"2708","_rn_":"1"},{"1":"ENSFHEG00000008855","2":"1267.13309","3":"6.324232","4":"0.2770946","5":"3.800705e-116","6":"3.646397e-112","7":"cytochrome P450, family 1, subfamily C, polypeptide 1 [Source:ZFIN;Acc:ZDB-GENE-050522-501]","8":"CYP1C1","9":"2763","_rn_":"2"},{"1":"ENSFHEG00000008848","2":"19.85558","3":"5.358089","4":"0.6216000","5":"1.226519e-18","6":"2.614939e-15","7":"cytochrome P450, family 1, subfamily C, polypeptide 2 [Source:ZFIN;Acc:ZDB-GENE-050705-1]","8":"cyp1c2","9":"2779","_rn_":"3"},{"1":"ENSFHEG00000002649","2":"115.45892","3":"4.950852","4":"0.3075846","5":"6.832664e-59","6":"2.622103e-55","7":"fibroblast growth factor 7 [Source:ZFIN;Acc:ZDB-GENE-080122-1]","8":"fgf7","9":"2973","_rn_":"4"},{"1":"ENSFHEG00000021655","2":"792.49226","3":"4.517640","4":"0.2698026","5":"1.254989e-63","6":"6.020184e-60","7":"cytochrome P450, family 1, subfamily B, polypeptide 1 [Source:NCBI gene (formerly Entrezgene);Acc:105926177]","8":"cyp1b1","9":"4246","_rn_":"5"},{"1":"ENSFHEG00000011110","2":"1597.11234","3":"4.193786","4":"0.1948419","5":"1.108048e-103","6":"7.087074e-100","7":"cytochrome b5 type A (microsomal) [Source:ZFIN;Acc:ZDB-GENE-040426-2148]","8":"cyb5a","9":"2588","_rn_":"6"},{"1":"ENSFHEG00000020789","2":"19.98550","3":"-3.150127","4":"1.7655434","5":"3.765727e-06","6":"1.040633e-03","7":"hepcidin antimicrobial peptide [Source:NCBI gene;Acc:105916803]","8":"","9":"858","_rn_":"7"},{"1":"ENSFHEG00000008836","2":"84.86309","3":"2.616440","4":"0.3870951","5":"1.275171e-14","6":"2.446798e-11","7":"GTP cyclohydrolase I feedback regulator [Source:ZFIN;Acc:ZDB-GENE-040426-1731]","8":"gchfr","9":"2100","_rn_":"8"},{"1":"ENSFHEG00000014747","2":"33.33021","3":"2.492283","4":"0.4070611","5":"8.335982e-13","6":"1.454098e-09","7":"forkhead box Q1a [Source:ZFIN;Acc:ZDB-GENE-070424-74]","8":"foxq1a","9":"714","_rn_":"9"},{"1":"ENSFHEG00000011240","2":"216.79832","3":"2.464334","4":"0.2560133","5":"1.239839e-24","6":"3.398576e-21","7":"UDP glucuronosyltransferase 1 family, polypeptide A1 [Source:ZFIN;Acc:ZDB-GENE-071004-4]","8":"ugt1a1","9":"3370","_rn_":"10"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>If we look at the description column something immediately jumps out at us. Among our top upregulated genes are 4(!) cytochrome P450s. From the first <a href="https://pubmed.ncbi.nlm.nih.gov/28124606/">literature link on a google search</a>:</p>
+<pre><code>The cytochrome P450 (CYP) enzymes are membrane-bound hemoproteins that play a pivotal role in the detoxification of xenobiotics, cellular metabolism and homeostasis.</code></pre>
+<p>If we start looking up these top 10 differentially regulated genes we’ll see there is already quite a bit known about many of them (with the exception perhaps of hepcidin) with respect to toxicant exposure, and that they are all already known to be upregulated by aryl-hydrocarbon receptor signaling in response to various types of nasty chemicals.</p>
+<p>We can look at the <a href="https://ctdbase.org">comparative toxicogenomics database</a>, which will allow us to search by chemical or gene for known connections. We can look at <a href="https://reactome.org">reactome</a>, a pathway database. Or we can just dig into the literature.</p>
+<p>So what we can already start to see here is that our pattern of strong expression response in AHR signaling pathway genes in KC, but not ER, suggests that the tolerance phenotype is linked to a desensitization of this pathway to toxicants.</p>
+<p>There is a broader way to approach this question though, and it will provide a bit more comprehensive view of what’s going on here, rather than a focus on the first few genes (out of hundreds of differentially regulated genes).</p>
+</section>
+<section id="enrichment-analysis" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="enrichment-analysis"><span class="header-section-number">23.4</span> Enrichment analysis</h2>
+<p>We didn’t just grab gene names above, we also pulled down GO terms. There are two similar ways we can approach analyzing our GO terms.</p>
+<ol type="1">
+<li>Over-representation analysis.</li>
+<li>Gene-set enrichment analysis.</li>
+</ol>
+<p>In <strong>over-representation analysis</strong> we categorize genes as either differentially expressed or not, by setting an adjusted p-value and/or log2 fold change threshold (probably a shrunken log2 fold change). Then we ask if any GO terms are over- (or possibly under-) represented among the DE genes.</p>
+<p>In <strong>gene-set enrichment</strong>, we provide a continuous variable to rank the genes by log2 fold changes and ask if genes tagged with a given GO term are randomly distributed in this ranking. By not discretely categorizing genes as DE or not, gene-set enrichment can detect coordinated but small changes across many genes in a functional category.</p>
+<p>In many cases these will produce similar results.</p>
+<p>We’re going to use <a href="https://bioconductor.org/packages/release/bioc/html/clusterProfiler.html"><code>clusterProfiler</code></a> to do this analysis. <code>clusterProfiler</code> is a bioconductor package, and you’ll need to install it accordingly. Unfortunately, the installation for this package can sometimes be a bit rough. If some dependencies fail to install, thus killing the entire installation, you can try installing them with <code>install.packages("packagename")</code>, and then trying clusterProfiler again. You may need to do this repeatedly with multiple dependencies. This isn’t all that common with R/bioconductor, but it does happen. Additionally, for some of the plots we make with clusterProfiler we’ll use <code>enrichplot</code>. Some dependencies <em>won’t</em> be installed automatically, and they will raise errors when you run the command. As you come across them, install those packages. Try to work this out yourself if you can, but reach out for help if you reach an impasse.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clusterProfiler)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(enrichplot)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="over-representation-analysis" class="level3" data-number="23.4.1">
+<h3 data-number="23.4.1" class="anchored" data-anchor-id="over-representation-analysis"><span class="header-section-number">23.4.1</span> Over-representation analysis</h3>
+<p>In over-representation analysis, we ask whether a functional category is present more often than we expect by chance among our differentially expressed genes.</p>
+<p>A straightforward approach is to use a the “hypergeometric test”. We can think of the data as a 2x2 contingency table, with rows containing genes that are DE or not DE and columns containing genes that are in the functional category (say “visual perception”) or not in the category.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>In category</th>
+<th>Not in category</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DE</td>
+<td>27</td>
+<td>918</td>
+<td>945</td>
+</tr>
+<tr class="even">
+<td>Not DE</td>
+<td>41</td>
+<td>18622</td>
+<td>18663</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>68</td>
+<td>19540</td>
+<td>19608</td>
+</tr>
+</tbody>
+</table>
+<p>The hypergeometric test will essentially ask if the number of DE genes in the category is more than you would expect given total DE and not-DE genes.</p>
+<p>A key question here is what set of genes to use as the “universe” of total genes, or the background set. At first you might think you should use all annotated genes in the genome, but this isn’t really a great approach. If you imagine a case where you are working on a specialized tissue, you would trivially expect that <em>expressed</em> genes would be enriched for the functions of that tissue, and that many irrelevant genes may not be expressed at all. Because of that enrichment at the <em>expression</em> level, <em>differentially expressed</em> genes are more likely to belong to those functional categories, even if they somehow were a completely random subset of expressed genes. To avoid this problem, your background set should be genes that are expressed in you experimental samples. What counts as expressed? Practically it probably makes sense to use the genes that pass the independent filtering procedure in DESeq2, which is what we’ll do here, but you could also set an expression threshold.</p>
+<p>To do this test, we can use the function <code>enricher()</code>. We need to provide:</p>
+<ol type="1">
+<li>A list of identifiers of differentially expressed genes.</li>
+<li>The “universe” of genes under consideration.</li>
+<li>A table linking functional categories to sensible descriptions.</li>
+<li>A table linking genes to functional categories (we already have this in the <code>go_ann</code> object created above).</li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get ENSEMBL gene IDs for genes with padj &lt; 0.1</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>genes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(kcdose[<span class="fu">which</span>(kcdose<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.1</span>),])</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># get ENSEMBL gene IDs for universe (all genes with non-NA padj passed independent filtering)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>univ <span class="ot">&lt;-</span> <span class="fu">rownames</span>(kcdose[<span class="sc">!</span><span class="fu">is.na</span>(kcdose<span class="sc">$</span>padj),])</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># pull out the columns of go_ann containing GO IDs and descriptions, keep only unique entries. </span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>gonames <span class="ot">&lt;-</span> <span class="fu">unique</span>(go_ann[,<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>)]) <span class="sc">%&gt;%</span> <span class="fu">unique</span>()</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># truncate GO descriptions if you want (for cleaner plotting lataer)</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>gonames[,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">paste</span>(gonames[,<span class="dv">1</span>], <span class="st">": "</span>, <span class="fu">sapply</span>(<span class="fu">substring</span>(gonames[,<span class="dv">2</span>],<span class="dv">1</span>,<span class="dv">27</span>), <span class="at">FUN=</span><span class="cf">function</span>(x){<span class="cf">if</span>(<span class="fu">nchar</span>(x) <span class="sc">==</span> <span class="dv">27</span>){x <span class="ot">&lt;-</span> <span class="fu">paste</span>(x,<span class="st">"..."</span>,<span class="at">sep=</span><span class="st">""</span>)}; x}),<span class="at">sep=</span><span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now we can run the <code>enricher()</code> function:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>kcdose_enrich <span class="ot">&lt;-</span> <span class="fu">enricher</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene=</span>genes,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">universe=</span>univ,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">TERM2GENE=</span>go_ann[,<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">1</span>)],</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">TERM2NAME=</span>gonames</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The result is an S4 object. You can more easily inspect the results by making a data.frame, although the data are stored in a somewhat messy format.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(kcdose_enrich)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ID"],"name":[1],"type":["chr"],"align":["left"]},{"label":["Description"],"name":[2],"type":["chr"],"align":["left"]},{"label":["GeneRatio"],"name":[3],"type":["chr"],"align":["left"]},{"label":["BgRatio"],"name":[4],"type":["chr"],"align":["left"]},{"label":["RichFactor"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["FoldEnrichment"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["oddsRatio"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["zScore"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["pvalue"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["p.adjust"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["qvalue"],"name":[11],"type":["dbl"],"align":["right"]},{"label":["geneID"],"name":[12],"type":["chr"],"align":["left"]},{"label":["Count"],"name":[13],"type":["int"],"align":["right"]},{"label":["SetSize"],"name":[14],"type":["int"],"align":["right"]},{"label":["DESize"],"name":[15],"type":["int"],"align":["right"]},{"label":["UniverseSize"],"name":[16],"type":["int"],"align":["right"]}],"data":[{"1":"GO:0007601","2":"GO:0007601: visual perception","3":"29/953","4":"103/19188","5":"0.28155340","6":"5.668884","7":"7.702542","8":"10.861323","9":"1.009171e-14","10":"1.054584e-11","11":"5.788260e-12","12":"ENSFHEG00000000164/ENSFHEG00000001215/ENSFHEG00000001461/ENSFHEG00000002541/ENSFHEG00000002627/ENSFHEG00000002642/ENSFHEG00000003012/ENSFHEG00000003999/ENSFHEG00000004108/ENSFHEG00000005221/ENSFHEG00000006400/ENSFHEG00000009421/ENSFHEG00000010010/ENSFHEG00000011161/ENSFHEG00000011825/ENSFHEG00000011934/ENSFHEG00000012300/ENSFHEG00000014231/ENSFHEG00000014365/ENSFHEG00000016034/ENSFHEG00000017169/ENSFHEG00000017299/ENSFHEG00000017354/ENSFHEG00000018352/ENSFHEG00000019285/ENSFHEG00000020337/ENSFHEG00000020899/ENSFHEG00000021032/ENSFHEG00000021630","13":"29","14":"103","15":"953","16":"19188","_rn_":"GO:0007601"},{"1":"GO:0030553","2":"GO:0030553: cGMP binding","3":"9/953","4":"19/19188","5":"0.47368421","6":"9.537306","7":"17.375530","8":"8.511283","9":"1.042581e-07","10":"5.447487e-05","11":"2.989944e-05","12":"ENSFHEG00000006400/ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000011161/ENSFHEG00000017354/ENSFHEG00000018352/ENSFHEG00000019888/ENSFHEG00000019981","13":"9","14":"19","15":"953","16":"19188","_rn_":"GO:0030553"},{"1":"GO:0005221","2":"GO:0005221: intracellularly cyclic nucl...","3":"6/953","4":"10/19188","5":"0.60000000","6":"12.080588","7":"28.876980","8":"8.012319","9":"2.612634e-06","10":"4.550337e-04","11":"2.497528e-04","12":"ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000017354/ENSFHEG00000019888/ENSFHEG00000019981","13":"6","14":"10","15":"953","16":"19188","_rn_":"GO:0005221"},{"1":"GO:0005222","2":"GO:0005222: intracellularly cAMP-activa...","3":"6/953","4":"10/19188","5":"0.60000000","6":"12.080588","7":"28.876980","8":"8.012319","9":"2.612634e-06","10":"4.550337e-04","11":"2.497528e-04","12":"ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000017354/ENSFHEG00000019888/ENSFHEG00000019981","13":"6","14":"10","15":"953","16":"19188","_rn_":"GO:0005222"},{"1":"GO:0005223","2":"GO:0005223: intracellularly cGMP-activa...","3":"6/953","4":"10/19188","5":"0.60000000","6":"12.080588","7":"28.876980","8":"8.012319","9":"2.612634e-06","10":"4.550337e-04","11":"2.497528e-04","12":"ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000017354/ENSFHEG00000019888/ENSFHEG00000019981","13":"6","14":"10","15":"953","16":"19188","_rn_":"GO:0005223"},{"1":"GO:0017071","2":"GO:0017071: intracellular cyclic nucleo...","3":"6/953","4":"10/19188","5":"0.60000000","6":"12.080588","7":"28.876980","8":"8.012319","9":"2.612634e-06","10":"4.550337e-04","11":"2.497528e-04","12":"ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000017354/ENSFHEG00000019888/ENSFHEG00000019981","13":"6","14":"10","15":"953","16":"19188","_rn_":"GO:0017071"},{"1":"GO:0004016","2":"GO:0004016: adenylate cyclase activity","3":"9/953","4":"27/19188","5":"0.33333333","6":"6.711438","7":"9.648835","8":"6.789149","9":"3.689451e-06","10":"4.819345e-04","11":"2.645177e-04","12":"ENSFHEG00000001125/ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000008923/ENSFHEG00000009421/ENSFHEG00000011193/ENSFHEG00000011685/ENSFHEG00000019749/ENSFHEG00000023055","13":"9","14":"27","15":"953","16":"19188","_rn_":"GO:0004016"},{"1":"GO:0007602","2":"GO:0007602: phototransduction","3":"9/953","4":"27/19188","5":"0.33333333","6":"6.711438","7":"9.648835","8":"6.789149","9":"3.689451e-06","10":"4.819345e-04","11":"2.645177e-04","12":"ENSFHEG00000002627/ENSFHEG00000002642/ENSFHEG00000003999/ENSFHEG00000004108/ENSFHEG00000011825/ENSFHEG00000012300/ENSFHEG00000014365/ENSFHEG00000017169/ENSFHEG00000021630","13":"9","14":"27","15":"953","16":"19188","_rn_":"GO:0007602"},{"1":"GO:0009881","2":"GO:0009881: photoreceptor activity","3":"9/953","4":"28/19188","5":"0.32142857","6":"6.471743","7":"9.140500","8":"6.623752","9":"5.198184e-06","10":"5.873887e-04","11":"3.223980e-04","12":"ENSFHEG00000002627/ENSFHEG00000002642/ENSFHEG00000003999/ENSFHEG00000004108/ENSFHEG00000012300/ENSFHEG00000014365/ENSFHEG00000017169/ENSFHEG00000017299/ENSFHEG00000021630","13":"9","14":"28","15":"953","16":"19188","_rn_":"GO:0009881"},{"1":"GO:0001750","2":"GO:0001750: photoreceptor outer segment...","3":"7/953","4":"16/19188","5":"0.43750000","6":"8.808762","7":"14.984966","8":"7.143410","9":"5.620944e-06","10":"5.873887e-04","11":"3.223980e-04","12":"ENSFHEG00000001461/ENSFHEG00000004108/ENSFHEG00000005288/ENSFHEG00000009495/ENSFHEG00000011934/ENSFHEG00000014231/ENSFHEG00000019888","13":"7","14":"16","15":"953","16":"19188","_rn_":"GO:0001750"},{"1":"GO:0016829","2":"GO:0016829: lyase activity","3":"20/953","4":"130/19188","5":"0.15384615","6":"3.097587","7":"3.532106","8":"5.485927","9":"6.377981e-06","10":"6.059082e-04","11":"3.325627e-04","12":"ENSFHEG00000000373/ENSFHEG00000001125/ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000004227/ENSFHEG00000004784/ENSFHEG00000006937/ENSFHEG00000008923/ENSFHEG00000009230/ENSFHEG00000009421/ENSFHEG00000011193/ENSFHEG00000011685/ENSFHEG00000012481/ENSFHEG00000014017/ENSFHEG00000018237/ENSFHEG00000019749/ENSFHEG00000020811/ENSFHEG00000021130/ENSFHEG00000022566/ENSFHEG00000023055","13":"20","14":"130","15":"953","16":"19188","_rn_":"GO:0016829"},{"1":"GO:0009190","2":"GO:0009190: cyclic nucleotide biosynthe...","3":"9/953","4":"30/19188","5":"0.30000000","6":"6.040294","7":"8.269068","8":"6.315947","9":"9.842874e-06","10":"8.571503e-04","11":"4.704611e-04","12":"ENSFHEG00000001125/ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000008923/ENSFHEG00000009421/ENSFHEG00000011193/ENSFHEG00000011685/ENSFHEG00000019749/ENSFHEG00000023055","13":"9","14":"30","15":"953","16":"19188","_rn_":"GO:0009190"},{"1":"GO:0020037","2":"GO:0020037: heme binding","3":"18/953","4":"113/19188","5":"0.15929204","6":"3.207236","7":"3.675992","8":"5.379634","9":"1.118837e-05","10":"8.993730e-04","11":"4.936357e-04","12":"ENSFHEG00000001069/ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000004784/ENSFHEG00000004938/ENSFHEG00000008848/ENSFHEG00000008855/ENSFHEG00000010510/ENSFHEG00000011110/ENSFHEG00000011544/ENSFHEG00000012879/ENSFHEG00000013157/ENSFHEG00000015926/ENSFHEG00000017965/ENSFHEG00000018637/ENSFHEG00000019625/ENSFHEG00000021655/ENSFHEG00000023304","13":"18","14":"113","15":"953","16":"19188","_rn_":"GO:0020037"},{"1":"GO:0030018","2":"GO:0030018: Z disc","3":"12/953","4":"55/19188","5":"0.21818182","6":"4.392941","7":"5.395151","8":"5.760540","9":"1.274709e-05","10":"9.514790e-04","11":"5.222350e-04","12":"ENSFHEG00000000297/ENSFHEG00000003652/ENSFHEG00000004704/ENSFHEG00000008761/ENSFHEG00000010174/ENSFHEG00000010245/ENSFHEG00000011803/ENSFHEG00000013960/ENSFHEG00000014826/ENSFHEG00000018418/ENSFHEG00000021688/ENSFHEG00000022088","13":"12","14":"55","15":"953","16":"19188","_rn_":"GO:0030018"},{"1":"GO:0042744","2":"GO:0042744: hydrogen peroxide catabolic...","3":"7/953","4":"19/19188","5":"0.36842105","6":"7.417905","7":"11.236875","8":"6.398342","9":"2.170924e-05","10":"1.512410e-03","11":"8.301113e-04","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000005743/ENSFHEG00000015063/ENSFHEG00000017965/ENSFHEG00000018538/ENSFHEG00000018637","13":"7","14":"19","15":"953","16":"19188","_rn_":"GO:0042744"},{"1":"GO:0016705","2":"GO:0016705: oxidoreductase activity, ac...","3":"13/953","4":"68/19188","5":"0.19117647","6":"3.849207","7":"4.571373","8":"5.380611","9":"2.543388e-05","10":"1.661150e-03","11":"9.117497e-04","12":"ENSFHEG00000001069/ENSFHEG00000004784/ENSFHEG00000004938/ENSFHEG00000008848/ENSFHEG00000008855/ENSFHEG00000010510/ENSFHEG00000011544/ENSFHEG00000012879/ENSFHEG00000013157/ENSFHEG00000015926/ENSFHEG00000019625/ENSFHEG00000021655/ENSFHEG00000023304","13":"13","14":"68","15":"953","16":"19188","_rn_":"GO:0016705"},{"1":"GO:0005506","2":"GO:0005506: iron ion binding","3":"16/953","4":"103/19188","5":"0.15533981","6":"3.127660","7":"3.561967","8":"4.949621","9":"4.658471e-05","10":"2.863590e-03","11":"1.571729e-03","12":"ENSFHEG00000001069/ENSFHEG00000001717/ENSFHEG00000004784/ENSFHEG00000004938/ENSFHEG00000008848/ENSFHEG00000008855/ENSFHEG00000009791/ENSFHEG00000010510/ENSFHEG00000011544/ENSFHEG00000012879/ENSFHEG00000013157/ENSFHEG00000015926/ENSFHEG00000018637/ENSFHEG00000019625/ENSFHEG00000021655/ENSFHEG00000023304","13":"16","14":"103","15":"953","16":"19188","_rn_":"GO:0005506"},{"1":"GO:0015293","2":"GO:0015293: symporter activity","3":"15/953","4":"94/19188","5":"0.15957447","6":"3.212922","7":"3.675204","8":"4.916757","9":"5.800539e-05","10":"3.194241e-03","11":"1.753212e-03","12":"ENSFHEG00000003466/ENSFHEG00000005221/ENSFHEG00000005547/ENSFHEG00000006298/ENSFHEG00000007242/ENSFHEG00000013847/ENSFHEG00000015008/ENSFHEG00000015349/ENSFHEG00000020886/ENSFHEG00000021329/ENSFHEG00000021451/ENSFHEG00000021742/ENSFHEG00000022368/ENSFHEG00000022480/ENSFHEG00000022757","13":"15","14":"94","15":"953","16":"19188","_rn_":"GO:0015293"},{"1":"GO:0016849","2":"GO:0016849: phosphorus-oxygen lyase act...","3":"8/953","4":"29/19188","5":"0.27586207","6":"5.554293","7":"7.342504","8":"5.610876","9":"6.065958e-05","10":"3.194241e-03","11":"1.753212e-03","12":"ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000008923/ENSFHEG00000009421/ENSFHEG00000011193/ENSFHEG00000011685/ENSFHEG00000019749/ENSFHEG00000023055","13":"8","14":"29","15":"953","16":"19188","_rn_":"GO:0016849"},{"1":"GO:0042446","2":"GO:0042446: hormone biosynthetic proces...","3":"5/953","4":"10/19188","5":"0.50000000","6":"10.067156","7":"19.229958","8":"6.556417","9":"6.113380e-05","10":"3.194241e-03","11":"1.753212e-03","12":"ENSFHEG00000008848/ENSFHEG00000008855/ENSFHEG00000010510/ENSFHEG00000012879/ENSFHEG00000021655","13":"5","14":"10","15":"953","16":"19188","_rn_":"GO:0042446"},{"1":"GO:0004497","2":"GO:0004497: monooxygenase activity","3":"13/953","4":"77/19188","5":"0.16883117","6":"3.399300","7":"3.926579","8":"4.822644","9":"9.856124e-05","10":"4.904595e-03","11":"2.691968e-03","12":"ENSFHEG00000001069/ENSFHEG00000004784/ENSFHEG00000004938/ENSFHEG00000008848/ENSFHEG00000008855/ENSFHEG00000010510/ENSFHEG00000011544/ENSFHEG00000012879/ENSFHEG00000013157/ENSFHEG00000015926/ENSFHEG00000019625/ENSFHEG00000021655/ENSFHEG00000023304","13":"13","14":"77","15":"953","16":"19188","_rn_":"GO:0004497"},{"1":"GO:0001653","2":"GO:0001653: peptide receptor activity","3":"5/953","4":"11/19188","5":"0.45454545","6":"9.151960","7":"16.024086","8":"6.182515","9":"1.074908e-04","10":"5.105812e-03","11":"2.802409e-03","12":"ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000009421/ENSFHEG00000011685/ENSFHEG00000019749","13":"5","14":"11","15":"953","16":"19188","_rn_":"GO:0001653"},{"1":"GO:0006936","2":"GO:0006936: muscle contraction","3":"5/953","4":"12/19188","5":"0.41666667","6":"8.389297","7":"13.734177","8":"5.853449","9":"1.767363e-04","10":"8.029977e-03","11":"4.407386e-03","12":"ENSFHEG00000000227/ENSFHEG00000009020/ENSFHEG00000009099/ENSFHEG00000013650/ENSFHEG00000021847","13":"5","14":"12","15":"953","16":"19188","_rn_":"GO:0006936"},{"1":"GO:0043005","2":"GO:0043005: neuron projection","3":"19/953","4":"152/19188","5":"0.12500000","6":"2.516789","7":"2.768737","8":"4.291966","9":"1.958888e-04","10":"8.529326e-03","11":"4.681462e-03","12":"ENSFHEG00000000770/ENSFHEG00000001187/ENSFHEG00000001232/ENSFHEG00000001415/ENSFHEG00000003243/ENSFHEG00000005958/ENSFHEG00000006302/ENSFHEG00000007059/ENSFHEG00000008776/ENSFHEG00000009381/ENSFHEG00000012146/ENSFHEG00000014066/ENSFHEG00000015952/ENSFHEG00000016486/ENSFHEG00000018024/ENSFHEG00000020886/ENSFHEG00000022123/ENSFHEG00000022757/ENSFHEG00000023216","13":"19","14":"152","15":"953","16":"19188","_rn_":"GO:0043005"},{"1":"GO:0008286","2":"GO:0008286: insulin receptor signaling ...","3":"13/953","4":"83/19188","5":"0.15662651","6":"3.153567","7":"3.588830","8":"4.494910","9":"2.155620e-04","10":"9.010490e-03","11":"4.945557e-03","12":"ENSFHEG00000001775/ENSFHEG00000002646/ENSFHEG00000003025/ENSFHEG00000005264/ENSFHEG00000005652/ENSFHEG00000005944/ENSFHEG00000007977/ENSFHEG00000009432/ENSFHEG00000009522/ENSFHEG00000016694/ENSFHEG00000018421/ENSFHEG00000020070/ENSFHEG00000023395","13":"13","14":"83","15":"953","16":"19188","_rn_":"GO:0008286"},{"1":"GO:0045202","2":"GO:0045202: synapse","3":"35/953","4":"374/19188","5":"0.09358289","6":"1.884227","7":"2.012712","8":"3.947809","9":"2.530451e-04","10":"1.017047e-02","11":"5.582228e-03","12":"ENSFHEG00000001018/ENSFHEG00000001799/ENSFHEG00000002272/ENSFHEG00000002640/ENSFHEG00000002732/ENSFHEG00000003243/ENSFHEG00000003466/ENSFHEG00000004114/ENSFHEG00000004713/ENSFHEG00000005264/ENSFHEG00000005491/ENSFHEG00000005623/ENSFHEG00000005652/ENSFHEG00000005958/ENSFHEG00000006586/ENSFHEG00000007298/ENSFHEG00000010469/ENSFHEG00000010495/ENSFHEG00000010670/ENSFHEG00000010721/ENSFHEG00000012146/ENSFHEG00000012413/ENSFHEG00000013080/ENSFHEG00000014517/ENSFHEG00000015165/ENSFHEG00000015731/ENSFHEG00000016236/ENSFHEG00000018016/ENSFHEG00000018901/ENSFHEG00000020733/ENSFHEG00000020886/ENSFHEG00000022123/ENSFHEG00000022147/ENSFHEG00000022757/ENSFHEG00000023454","13":"35","14":"374","15":"953","16":"19188","_rn_":"GO:0045202"},{"1":"GO:0016712","2":"GO:0016712: oxidoreductase activity, ac...","3":"6/953","4":"20/19188","5":"0.30000000","6":"6.040294","7":"8.246040","8":"5.155604","9":"3.140110e-04","10":"1.171934e-02","11":"6.432354e-03","12":"ENSFHEG00000010510/ENSFHEG00000011544/ENSFHEG00000013157/ENSFHEG00000019625/ENSFHEG00000021655/ENSFHEG00000023304","13":"6","14":"20","15":"953","16":"19188","_rn_":"GO:0016712"},{"1":"GO:0044877","2":"GO:0044877: protein-containing complex ...","3":"6/953","4":"20/19188","5":"0.30000000","6":"6.040294","7":"8.246040","8":"5.155604","9":"3.140110e-04","10":"1.171934e-02","11":"6.432354e-03","12":"ENSFHEG00000007661/ENSFHEG00000009495/ENSFHEG00000010460/ENSFHEG00000017354/ENSFHEG00000019888/ENSFHEG00000019981","13":"6","14":"20","15":"953","16":"19188","_rn_":"GO:0044877"},{"1":"GO:0007411","2":"GO:0007411: axon guidance","3":"21/953","4":"184/19188","5":"0.11413043","6":"2.297938","7":"2.498170","8":"4.044245","9":"3.319213e-04","10":"1.196061e-02","11":"6.564780e-03","12":"ENSFHEG00000001775/ENSFHEG00000002552/ENSFHEG00000002732/ENSFHEG00000004626/ENSFHEG00000006042/ENSFHEG00000006302/ENSFHEG00000006941/ENSFHEG00000008920/ENSFHEG00000009587/ENSFHEG00000010638/ENSFHEG00000011448/ENSFHEG00000012517/ENSFHEG00000014866/ENSFHEG00000016073/ENSFHEG00000016217/ENSFHEG00000018225/ENSFHEG00000018421/ENSFHEG00000020070/ENSFHEG00000021542/ENSFHEG00000023118/ENSFHEG00000023434","13":"21","14":"184","15":"953","16":"19188","_rn_":"GO:0007411"},{"1":"GO:0007155","2":"GO:0007155: cell adhesion","3":"32/953","4":"340/19188","5":"0.09411765","6":"1.894994","7":"2.022308","8":"3.806485","9":"4.140110e-04","10":"1.420033e-02","11":"7.794087e-03","12":"ENSFHEG00000000096/ENSFHEG00000002640/ENSFHEG00000003449/ENSFHEG00000006042/ENSFHEG00000006543/ENSFHEG00000007698/ENSFHEG00000008356/ENSFHEG00000008776/ENSFHEG00000009587/ENSFHEG00000010495/ENSFHEG00000010638/ENSFHEG00000013516/ENSFHEG00000013927/ENSFHEG00000014487/ENSFHEG00000014681/ENSFHEG00000014866/ENSFHEG00000015556/ENSFHEG00000016713/ENSFHEG00000017062/ENSFHEG00000017577/ENSFHEG00000017607/ENSFHEG00000017646/ENSFHEG00000017893/ENSFHEG00000018418/ENSFHEG00000018421/ENSFHEG00000018646/ENSFHEG00000020033/ENSFHEG00000020535/ENSFHEG00000021203/ENSFHEG00000021857/ENSFHEG00000022147/ENSFHEG00000023434","13":"32","14":"340","15":"953","16":"19188","_rn_":"GO:0007155"},{"1":"GO:0005861","2":"GO:0005861: troponin complex","3":"6/953","4":"21/19188","5":"0.28571429","6":"5.752661","7":"7.695882","8":"4.981573","9":"4.212539e-04","10":"1.420033e-02","11":"7.794087e-03","12":"ENSFHEG00000000227/ENSFHEG00000000657/ENSFHEG00000000860/ENSFHEG00000009020/ENSFHEG00000009184/ENSFHEG00000009222","13":"6","14":"21","15":"953","16":"19188","_rn_":"GO:0005861"},{"1":"GO:0005540","2":"GO:0005540: hyaluronic acid binding","3":"6/953","4":"22/19188","5":"0.27272727","6":"5.491176","7":"7.214493","8":"4.818399","9":"5.550556e-04","10":"1.812604e-02","11":"9.948774e-03","12":"ENSFHEG00000002640/ENSFHEG00000010495/ENSFHEG00000011934/ENSFHEG00000013516/ENSFHEG00000014681/ENSFHEG00000022147","13":"6","14":"22","15":"953","16":"19188","_rn_":"GO:0005540"},{"1":"GO:0004383","2":"GO:0004383: guanylate cyclase activity","3":"5/953","4":"15/19188","5":"0.33333333","6":"6.711438","7":"9.612342","8":"5.058749","9":"5.914401e-04","10":"1.817809e-02","11":"9.977343e-03","12":"ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000009421/ENSFHEG00000011685/ENSFHEG00000019749","13":"5","14":"15","15":"953","16":"19188","_rn_":"GO:0004383"},{"1":"GO:0071944","2":"GO:0071944: cell periphery","3":"5/953","4":"15/19188","5":"0.33333333","6":"6.711438","7":"9.612342","8":"5.058749","9":"5.914401e-04","10":"1.817809e-02","11":"9.977343e-03","12":"ENSFHEG00000000772/ENSFHEG00000011934/ENSFHEG00000012238/ENSFHEG00000015020/ENSFHEG00000019272","13":"5","14":"15","15":"953","16":"19188","_rn_":"GO:0071944"},{"1":"GO:0007156","2":"GO:0007156: homophilic cell adhesion vi...","3":"18/953","4":"156/19188","5":"0.11538462","6":"2.323190","7":"2.524576","8":"3.793494","9":"7.552229e-04","10":"2.254880e-02","11":"1.237628e-02","12":"ENSFHEG00000000096/ENSFHEG00000003243/ENSFHEG00000003449/ENSFHEG00000004956/ENSFHEG00000006543/ENSFHEG00000007698/ENSFHEG00000009587/ENSFHEG00000010638/ENSFHEG00000012888/ENSFHEG00000014487/ENSFHEG00000016073/ENSFHEG00000017062/ENSFHEG00000017577/ENSFHEG00000017607/ENSFHEG00000017646/ENSFHEG00000017893/ENSFHEG00000018348/ENSFHEG00000022123","13":"18","14":"156","15":"953","16":"19188","_rn_":"GO:0007156"},{"1":"GO:0005523","2":"GO:0005523: tropomyosin binding","3":"5/953","4":"16/19188","5":"0.31250000","6":"6.291973","7":"8.738013","8":"4.841066","9":"8.252848e-04","10":"2.395618e-02","11":"1.314875e-02","12":"ENSFHEG00000000227/ENSFHEG00000000860/ENSFHEG00000009020/ENSFHEG00000009099/ENSFHEG00000021847","13":"5","14":"16","15":"953","16":"19188","_rn_":"GO:0005523"},{"1":"GO:0071466","2":"GO:0071466: cellular response to xenobi...","3":"4/953","4":"10/19188","5":"0.40000000","6":"8.053725","7":"12.805760","8":"5.100514","9":"9.979452e-04","10":"2.682034e-02","11":"1.472079e-02","12":"ENSFHEG00000010510/ENSFHEG00000011110/ENSFHEG00000011299/ENSFHEG00000013730","13":"4","14":"10","15":"953","16":"19188","_rn_":"GO:0071466"},{"1":"GO:0004601","2":"GO:0004601: peroxidase activity","3":"7/953","4":"33/19188","5":"0.21212121","6":"4.270915","7":"5.182265","8":"4.299146","9":"1.000950e-03","10":"2.682034e-02","11":"1.472079e-02","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000005743/ENSFHEG00000015063/ENSFHEG00000017965/ENSFHEG00000018538/ENSFHEG00000018637","13":"7","14":"33","15":"953","16":"19188","_rn_":"GO:0004601"},{"1":"GO:0030522","2":"GO:0030522: intracellular receptor sign...","3":"7/953","4":"33/19188","5":"0.21212121","6":"4.270915","7":"5.182265","8":"4.299146","9":"1.000950e-03","10":"2.682034e-02","11":"1.472079e-02","12":"ENSFHEG00000001694/ENSFHEG00000005718/ENSFHEG00000006045/ENSFHEG00000006822/ENSFHEG00000017433/ENSFHEG00000018952/ENSFHEG00000023064","13":"7","14":"33","15":"953","16":"19188","_rn_":"GO:0030522"},{"1":"GO:0009966","2":"GO:0009966: regulation of signal transd...","3":"9/953","4":"54/19188","5":"0.16666667","6":"3.355719","7":"3.853814","8":"3.962913","9":"1.254860e-03","10":"3.278321e-02","11":"1.799361e-02","12":"ENSFHEG00000001799/ENSFHEG00000007977/ENSFHEG00000009238/ENSFHEG00000010010/ENSFHEG00000013842/ENSFHEG00000015165/ENSFHEG00000015639/ENSFHEG00000017299/ENSFHEG00000023395","13":"9","14":"54","15":"953","16":"19188","_rn_":"GO:0009966"},{"1":"GO:0007168","2":"GO:0007168: receptor guanylyl cyclase s...","3":"5/953","4":"18/19188","5":"0.27777778","6":"5.592865","7":"7.392892","8":"4.456624","9":"1.490064e-03","10":"3.499069e-02","11":"1.920522e-02","12":"ENSFHEG00000001215/ENSFHEG00000003012/ENSFHEG00000009421/ENSFHEG00000011685/ENSFHEG00000019749","13":"5","14":"18","15":"953","16":"19188","_rn_":"GO:0007168"},{"1":"GO:0005833","2":"GO:0005833: hemoglobin complex","3":"4/953","4":"11/19188","5":"0.36363636","6":"7.321568","7":"10.975764","8":"4.794330","9":"1.506776e-03","10":"3.499069e-02","11":"1.920522e-02","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000017965/ENSFHEG00000018637","13":"4","14":"11","15":"953","16":"19188","_rn_":"GO:0005833"},{"1":"GO:0031720","2":"GO:0031720: haptoglobin binding","3":"4/953","4":"11/19188","5":"0.36363636","6":"7.321568","7":"10.975764","8":"4.794330","9":"1.506776e-03","10":"3.499069e-02","11":"1.920522e-02","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000017965/ENSFHEG00000018637","13":"4","14":"11","15":"953","16":"19188","_rn_":"GO:0031720"},{"1":"GO:0031838","2":"GO:0031838: haptoglobin-hemoglobin comp...","3":"4/953","4":"11/19188","5":"0.36363636","6":"7.321568","7":"10.975764","8":"4.794330","9":"1.506776e-03","10":"3.499069e-02","11":"1.920522e-02","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000017965/ENSFHEG00000018637","13":"4","14":"11","15":"953","16":"19188","_rn_":"GO:0031838"},{"1":"GO:0043177","2":"GO:0043177: organic acid binding","3":"4/953","4":"11/19188","5":"0.36363636","6":"7.321568","7":"10.975764","8":"4.794330","9":"1.506776e-03","10":"3.499069e-02","11":"1.920522e-02","12":"ENSFHEG00000001717/ENSFHEG00000001759/ENSFHEG00000017965/ENSFHEG00000018637","13":"4","14":"11","15":"953","16":"19188","_rn_":"GO:0043177"},{"1":"GO:0006811","2":"GO:0006811: monoatomic ion transport","3":"29/953","4":"327/19188","5":"0.08868502","6":"1.785612","7":"1.889120","8":"3.275644","9":"1.888727e-03","10":"4.290696e-02","11":"2.355019e-02","12":"ENSFHEG00000000376/ENSFHEG00000000448/ENSFHEG00000001018/ENSFHEG00000001421/ENSFHEG00000002272/ENSFHEG00000003466/ENSFHEG00000003689/ENSFHEG00000004668/ENSFHEG00000005958/ENSFHEG00000006306/ENSFHEG00000007298/ENSFHEG00000007661/ENSFHEG00000008696/ENSFHEG00000010460/ENSFHEG00000010670/ENSFHEG00000011978/ENSFHEG00000013080/ENSFHEG00000015478/ENSFHEG00000016023/ENSFHEG00000017016/ENSFHEG00000017354/ENSFHEG00000017534/ENSFHEG00000018016/ENSFHEG00000019888/ENSFHEG00000019981/ENSFHEG00000021528/ENSFHEG00000022115/ENSFHEG00000022209/ENSFHEG00000023270","13":"29","14":"327","15":"953","16":"19188","_rn_":"GO:0006811"},{"1":"GO:0016459","2":"GO:0016459: myosin complex","3":"10/953","4":"69/19188","5":"0.14492754","6":"2.918016","7":"3.266891","8":"3.648727","9":"2.063725e-03","10":"4.540009e-02","11":"2.491859e-02","12":"ENSFHEG00000001237/ENSFHEG00000006484/ENSFHEG00000008428/ENSFHEG00000009457/ENSFHEG00000012565/ENSFHEG00000014541/ENSFHEG00000015524/ENSFHEG00000015646/ENSFHEG00000015731/ENSFHEG00000016576","13":"10","14":"69","15":"953","16":"19188","_rn_":"GO:0016459"},{"1":"GO:0015347","2":"GO:0015347: sodium-independent organic ...","3":"4/953","4":"12/19188","5":"0.33333333","6":"6.711438","7":"9.603267","8":"4.524329","9":"2.171796e-03","10":"4.540009e-02","11":"2.491859e-02","12":"ENSFHEG00000000448/ENSFHEG00000001421/ENSFHEG00000003689/ENSFHEG00000004668","13":"4","14":"12","15":"953","16":"19188","_rn_":"GO:0015347"},{"1":"GO:0043252","2":"GO:0043252: sodium-independent organic ...","3":"4/953","4":"12/19188","5":"0.33333333","6":"6.711438","7":"9.603267","8":"4.524329","9":"2.171796e-03","10":"4.540009e-02","11":"2.491859e-02","12":"ENSFHEG00000000448/ENSFHEG00000001421/ENSFHEG00000003689/ENSFHEG00000004668","13":"4","14":"12","15":"953","16":"19188","_rn_":"GO:0043252"},{"1":"GO:0006836","2":"GO:0006836: neurotransmitter transport","3":"6/953","4":"28/19188","5":"0.21428571","6":"4.314496","7":"5.245176","8":"4.012322","9":"2.172253e-03","10":"4.540009e-02","11":"2.491859e-02","12":"ENSFHEG00000001834/ENSFHEG00000004713/ENSFHEG00000010469/ENSFHEG00000020886/ENSFHEG00000021742/ENSFHEG00000022757","13":"6","14":"28","15":"953","16":"19188","_rn_":"GO:0006836"},{"1":"GO:0016616","2":"GO:0016616: oxidoreductase activity, ac...","3":"8/953","4":"48/19188","5":"0.16666667","6":"3.355719","7":"3.850794","8":"3.735685","9":"2.313041e-03","10":"4.648322e-02","11":"2.551309e-02","12":"ENSFHEG00000001904/ENSFHEG00000006831/ENSFHEG00000007744/ENSFHEG00000009760/ENSFHEG00000011156/ENSFHEG00000014021/ENSFHEG00000017658/ENSFHEG00000019150","13":"8","14":"48","15":"953","16":"19188","_rn_":"GO:0016616"},{"1":"GO:0045214","2":"GO:0045214: sarcomere organization","3":"8/953","4":"48/19188","5":"0.16666667","6":"3.355719","7":"3.850794","8":"3.735685","9":"2.313041e-03","10":"4.648322e-02","11":"2.551309e-02","12":"ENSFHEG00000000227/ENSFHEG00000000563/ENSFHEG00000000860/ENSFHEG00000002271/ENSFHEG00000009020/ENSFHEG00000014826/ENSFHEG00000015482/ENSFHEG00000016931","13":"8","14":"48","15":"953","16":"19188","_rn_":"GO:0045214"},{"1":"GO:0006805","2":"GO:0006805: xenobiotic metabolic proces...","3":"5/953","4":"20/19188","5":"0.25000000","6":"5.033578","7":"6.406470","8":"4.125857","9":"2.482398e-03","10":"4.894539e-02","11":"2.686449e-02","12":"ENSFHEG00000005718/ENSFHEG00000011544/ENSFHEG00000017433/ENSFHEG00000019625/ENSFHEG00000023304","13":"5","14":"20","15":"953","16":"19188","_rn_":"GO:0006805"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>In this case for each significant GO term we’ve got the column <code>GeneRatio</code>, which gives the number of DE genes in the category/total DE genes, <code>BgRatio</code> which gives the total number of genes in the category / total number of genes considered, <code>pvalue</code> which is the raw p-value, <code>p.adjust</code>, which by default is the false discovery rate adjusted p-value produced by <code>p.adjust()</code> with the Benjamini-Hochberg method and <code>qvalue</code>, which is a slightly different method of producing FDR adjusted p-values. These two are similar, but subtly different, but the q-value will generally be slightly lower. For discussions see <a href="https://support.bioconductor.org/p/49864/">here</a> and <a href="https://stats.stackexchange.com/questions/638029/fdr-adjusted-p-values-and-q-values">here</a>.</p>
+</section>
+<section id="gene-set-enrichment-analysis" class="level3" data-number="23.4.2">
+<h3 data-number="23.4.2" class="anchored" data-anchor-id="gene-set-enrichment-analysis"><span class="header-section-number">23.4.2</span> Gene-set enrichment analysis</h3>
+<p>Now we’ll take the second approach to functional enrichment: gene-set enrichment analysis. In this case, instead of calling genes DE or not, we’ll ask if functional categories tend to be enriched for higher or lower expression levels. For this we need a list of log2 fold changes for all genes in the universe. <code>clusterProfiler</code> wants this to be provided as a sorted vector of log2 fold changes where each element is named with the gene ID. Previously, we discussed using shrunken log2 fold changes for ranking genes, but because we are hoping to be able to detect small, potentially individually non-significant changes in expression that are coordinated across a functional group, we’re going to use the raw log2 fold changes. If we used the shrunken log2 fold changes, we might smooth out a lot of noise, but also reduce signal. In this particular case, if you use the shrunken log2 fold changes you do in fact get fewer enriched terms, but the most significant ones are retained. You can try it and see for yourself.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># extract log2 fold changes, only for genes that passed independent filtering. </span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>l2fcs <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(kcdose) <span class="sc">%&gt;%</span> </span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(padj)) <span class="sc">%&gt;%</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(log2FoldChange)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co"># put log2FCs in a vector, add gene IDs as names, sort </span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>l2fcvec <span class="ot">&lt;-</span> l2fcs[,<span class="dv">1</span>]</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(l2fcvec) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(l2fcs)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  l2fcvec <span class="ot">&lt;-</span> <span class="fu">sort</span>(l2fcvec, <span class="at">decreasing=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now we’re ready to run the <code>GSEA()</code> function, providing the term-to-gene mapping and the descriptions of the GO term IDs.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>kcdose_gsea <span class="ot">&lt;-</span> <span class="fu">GSEA</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneList=</span>l2fcvec,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">TERM2GENE=</span>go_ann[,<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">1</span>)],</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">TERM2NAME=</span>gonames</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in gsea(geneList = geneList, gene_sets = geneSets, weight = weight, :
+For some pathways, in reality P-values are less than 1e-10. You can set the eps
+argument to zero for better estimation.</code></pre>
+</div>
+</div>
+<p>So what have we done here? It’s easiest to look at a couple of plots to illustrate. There are two plots below, one for a term that tends to be upregulated and one for a term that tends to be downregulated.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" aria-current="page">Upregulated term</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Down-regulated term</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gseaplot</span>(kcdose_gsea, <span class="at">by =</span> <span class="st">"all"</span>, <span class="at">title =</span> kcdose_enrich<span class="sc">$</span>Description[<span class="dv">4</span>], <span class="at">geneSetID =</span> <span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gseaplot</span>(kcdose_gsea, <span class="at">by =</span> <span class="st">"all"</span>, <span class="at">title =</span> kcdose_enrich<span class="sc">$</span>Description[<span class="dv">1</span>], <span class="at">geneSetID =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>We took our vector of log2 fold changes and sorted them. In the top panel of the two plots above you can see the log2 fold changes for each gene in the given category on the y-axis, with the gene’s rank on the x-axis. For each functional category the GSEA function steps through the vector, gene by gene, calculating a running enrichment score. The score reflects the bias in the observed vs expected number of genes in the category up to that point. The score will be negative if fewer in-category genes have been encountered than expected, and positive if there have been more. Then for the peak (or trough) of the enrichment score, a p-value is calculated. The original paper, <a href="https://www.pnas.org/doi/10.1073/pnas.0506580102">Subramanian et al.&nbsp;2005</a> gives a nice explanation, and is not too long.</p>
+<p>As with over-representation, we can look at our results as a table:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(kcdose_gsea)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ID"],"name":[1],"type":["chr"],"align":["left"]},{"label":["Description"],"name":[2],"type":["chr"],"align":["left"]},{"label":["setSize"],"name":[3],"type":["int"],"align":["right"]},{"label":["enrichmentScore"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["NES"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["pvalue"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["p.adjust"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["qvalue"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["rank"],"name":[9],"type":["int"],"align":["right"]},{"label":["leading_edge"],"name":[10],"type":["chr"],"align":["left"]},{"label":["core_enrichment"],"name":[11],"type":["chr"],"align":["left"]},{"label":["log2err"],"name":[12],"type":["dbl"],"align":["right"]}],"data":[{"1":"GO:0007601","2":"GO:0007601: visual perception","3":"103","4":"-0.8659152","5":"-3.102126","6":"1.000000e-10","7":"4.127500e-08","8":"4.127500e-08","9":"881","10":"tags=72%, list=5%, signal=69%","11":"ENSFHEG00000021032/ENSFHEG00000011825/ENSFHEG00000000300/ENSFHEG00000020752/ENSFHEG00000003773/ENSFHEG00000013689/ENSFHEG00000010453/ENSFHEG00000002652/ENSFHEG00000011934/ENSFHEG00000003212/ENSFHEG00000011447/ENSFHEG00000015754/ENSFHEG00000021630/ENSFHEG00000022995/ENSFHEG00000012792/ENSFHEG00000013706/ENSFHEG00000009105/ENSFHEG00000013561/ENSFHEG00000010738/ENSFHEG00000002627/ENSFHEG00000006407/ENSFHEG00000017354/ENSFHEG00000009400/ENSFHEG00000018242/ENSFHEG00000002215/ENSFHEG00000003012/ENSFHEG00000018212/ENSFHEG00000018217/ENSFHEG00000005124/ENSFHEG00000017169/ENSFHEG00000003475/ENSFHEG00000020899/ENSFHEG00000011161/ENSFHEG00000010010/ENSFHEG00000000164/ENSFHEG00000006400/ENSFHEG00000012300/ENSFHEG00000006379/ENSFHEG00000013825/ENSFHEG00000019258/ENSFHEG00000014365/ENSFHEG00000009421/ENSFHEG00000017299/ENSFHEG00000002660/ENSFHEG00000021797/ENSFHEG00000016034/ENSFHEG00000015777/ENSFHEG00000003932/ENSFHEG00000015707/ENSFHEG00000006489/ENSFHEG00000020726/ENSFHEG00000019902/ENSFHEG00000003915/ENSFHEG00000013675/ENSFHEG00000002541/ENSFHEG00000014231/ENSFHEG00000020337/ENSFHEG00000002642/ENSFHEG00000001461/ENSFHEG00000014548/ENSFHEG00000004108/ENSFHEG00000006390/ENSFHEG00000005221/ENSFHEG00000019438/ENSFHEG00000014508/ENSFHEG00000001215/ENSFHEG00000008497/ENSFHEG00000002478/ENSFHEG00000003999/ENSFHEG00000019285/ENSFHEG00000006399/ENSFHEG00000018352/ENSFHEG00000000240/ENSFHEG00000005389","12":"NaN","_rn_":"GO:0007601"},{"1":"GO:0005212","2":"GO:0005212: structural constituent of e...","3":"35","4":"-0.9172150","5":"-2.767957","6":"1.000000e-10","7":"4.127500e-08","8":"4.127500e-08","9":"1332","10":"tags=94%, list=7%, signal=88%","11":"ENSFHEG00000018364/ENSFHEG00000017741/ENSFHEG00000014247/ENSFHEG00000020752/ENSFHEG00000020651/ENSFHEG00000003773/ENSFHEG00000013689/ENSFHEG00000015754/ENSFHEG00000013706/ENSFHEG00000009105/ENSFHEG00000010738/ENSFHEG00000006407/ENSFHEG00000002215/ENSFHEG00000018212/ENSFHEG00000006379/ENSFHEG00000013825/ENSFHEG00000019258/ENSFHEG00000021797/ENSFHEG00000015777/ENSFHEG00000019885/ENSFHEG00000003932/ENSFHEG00000006489/ENSFHEG00000020726/ENSFHEG00000019902/ENSFHEG00000003915/ENSFHEG00000013675/ENSFHEG00000014548/ENSFHEG00000006390/ENSFHEG00000019438/ENSFHEG00000014508/ENSFHEG00000002478/ENSFHEG00000006399/ENSFHEG00000001951","12":"NaN","_rn_":"GO:0005212"},{"1":"GO:0002088","2":"GO:0002088: lens development in camera-...","3":"49","4":"-0.8475668","5":"-2.655130","6":"1.000000e-10","7":"4.127500e-08","8":"4.127500e-08","9":"1331","10":"tags=65%, list=7%, signal=61%","11":"ENSFHEG00000017741/ENSFHEG00000006479/ENSFHEG00000022836/ENSFHEG00000020752/ENSFHEG00000003773/ENSFHEG00000013689/ENSFHEG00000005433/ENSFHEG00000015754/ENSFHEG00000013706/ENSFHEG00000009105/ENSFHEG00000010738/ENSFHEG00000006407/ENSFHEG00000002215/ENSFHEG00000018212/ENSFHEG00000006379/ENSFHEG00000013825/ENSFHEG00000019258/ENSFHEG00000021797/ENSFHEG00000015777/ENSFHEG00000019885/ENSFHEG00000003932/ENSFHEG00000006489/ENSFHEG00000020726/ENSFHEG00000019902/ENSFHEG00000003915/ENSFHEG00000013675/ENSFHEG00000014548/ENSFHEG00000006390/ENSFHEG00000019438/ENSFHEG00000014508/ENSFHEG00000002478/ENSFHEG00000006399","12":"NaN","_rn_":"GO:0002088"},{"1":"GO:0020037","2":"GO:0020037: heme binding","3":"113","4":"0.6490942","5":"2.583054","6":"1.000000e-10","7":"4.127500e-08","8":"4.127500e-08","9":"671","10":"tags=27%, list=3%, signal=26%","11":"ENSFHEG00000010510/ENSFHEG00000008855/ENSFHEG00000008848/ENSFHEG00000021655/ENSFHEG00000011110/ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000023304/ENSFHEG00000013157/ENSFHEG00000001759/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000013856/ENSFHEG00000007598/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000011533/ENSFHEG00000015926/ENSFHEG00000012142/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000001069/ENSFHEG00000017965/ENSFHEG00000022891/ENSFHEG00000009949/ENSFHEG00000007659/ENSFHEG00000023315/ENSFHEG00000014220/ENSFHEG00000004784/ENSFHEG00000005353","12":"NaN","_rn_":"GO:0020037"},{"1":"GO:0016705","2":"GO:0016705: oxidoreductase activity, ac...","3":"68","4":"0.6953252","5":"2.571246","6":"3.431975e-10","7":"1.133238e-07","8":"1.133238e-07","9":"1361","10":"tags=35%, list=7%, signal=33%","11":"ENSFHEG00000010510/ENSFHEG00000008855/ENSFHEG00000008848/ENSFHEG00000021655/ENSFHEG00000023304/ENSFHEG00000013157/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000013856/ENSFHEG00000011533/ENSFHEG00000015926/ENSFHEG00000012142/ENSFHEG00000001069/ENSFHEG00000022891/ENSFHEG00000005956/ENSFHEG00000023315/ENSFHEG00000004784/ENSFHEG00000005353/ENSFHEG00000006862/ENSFHEG00000023297/ENSFHEG00000022856/ENSFHEG00000010179/ENSFHEG00000011667/ENSFHEG00000005398","12":"0.8140358","_rn_":"GO:0016705"},{"1":"GO:0005506","2":"GO:0005506: iron ion binding","3":"103","4":"0.6285346","5":"2.482211","6":"9.291766e-10","7":"2.556784e-07","8":"2.556784e-07","9":"1361","10":"tags=29%, list=7%, signal=27%","11":"ENSFHEG00000010510/ENSFHEG00000008855/ENSFHEG00000008848/ENSFHEG00000021655/ENSFHEG00000018637/ENSFHEG00000023304/ENSFHEG00000013157/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000013856/ENSFHEG00000001717/ENSFHEG00000011533/ENSFHEG00000015926/ENSFHEG00000012142/ENSFHEG00000001069/ENSFHEG00000022891/ENSFHEG00000003406/ENSFHEG00000005956/ENSFHEG00000023315/ENSFHEG00000004784/ENSFHEG00000005353/ENSFHEG00000006862/ENSFHEG00000023297/ENSFHEG00000019125/ENSFHEG00000022856/ENSFHEG00000010179/ENSFHEG00000011667/ENSFHEG00000010123/ENSFHEG00000020179/ENSFHEG00000005398","12":"0.8012156","_rn_":"GO:0005506"},{"1":"GO:0004497","2":"GO:0004497: monooxygenase activity","3":"77","4":"0.6564859","5":"2.451192","6":"2.543400e-09","7":"5.998791e-07","8":"5.998791e-07","9":"1361","10":"tags=32%, list=7%, signal=30%","11":"ENSFHEG00000010510/ENSFHEG00000008855/ENSFHEG00000008848/ENSFHEG00000021655/ENSFHEG00000023304/ENSFHEG00000013157/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000013856/ENSFHEG00000011533/ENSFHEG00000015926/ENSFHEG00000012142/ENSFHEG00000001069/ENSFHEG00000000928/ENSFHEG00000022891/ENSFHEG00000003406/ENSFHEG00000023315/ENSFHEG00000004784/ENSFHEG00000005353/ENSFHEG00000000926/ENSFHEG00000006862/ENSFHEG00000023297/ENSFHEG00000010179/ENSFHEG00000011667/ENSFHEG00000005398","12":"0.7749390","_rn_":"GO:0004497"},{"1":"GO:0005344","2":"GO:0005344: oxygen carrier activity","3":"16","4":"0.8914170","5":"2.352252","6":"2.411076e-07","7":"1.730733e-05","8":"1.730733e-05","9":"238","10":"tags=56%, list=1%, signal=56%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000007598/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.6749629","_rn_":"GO:0005344"},{"1":"GO:0015671","2":"GO:0015671: oxygen transport","3":"16","4":"0.8914170","5":"2.352252","6":"2.411076e-07","7":"1.730733e-05","8":"1.730733e-05","9":"238","10":"tags=56%, list=1%, signal=56%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000007598/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.6749629","_rn_":"GO:0015671"},{"1":"GO:0019825","2":"GO:0019825: oxygen binding","3":"16","4":"0.8914170","5":"2.352252","6":"2.411076e-07","7":"1.730733e-05","8":"1.730733e-05","9":"238","10":"tags=56%, list=1%, signal=56%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000007598/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.6749629","_rn_":"GO:0019825"},{"1":"GO:0016712","2":"GO:0016712: oxidoreductase activity, ac...","3":"20","4":"0.8390396","5":"2.346025","6":"6.506110e-06","7":"3.465028e-04","8":"3.465028e-04","9":"1314","10":"tags=50%, list=7%, signal=47%","11":"ENSFHEG00000010510/ENSFHEG00000021655/ENSFHEG00000023304/ENSFHEG00000013157/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000022891/ENSFHEG00000023315/ENSFHEG00000023297/ENSFHEG00000011667","12":"0.6105269","_rn_":"GO:0016712"},{"1":"GO:0009881","2":"GO:0009881: photoreceptor activity","3":"28","4":"-0.8122592","5":"-2.314717","6":"7.671716e-08","7":"8.444002e-06","8":"8.444002e-06","9":"850","10":"tags=61%, list=4%, signal=58%","11":"ENSFHEG00000000300/ENSFHEG00000016106/ENSFHEG00000021630/ENSFHEG00000022995/ENSFHEG00000012792/ENSFHEG00000002627/ENSFHEG00000005124/ENSFHEG00000017169/ENSFHEG00000012300/ENSFHEG00000014365/ENSFHEG00000017299/ENSFHEG00000002660/ENSFHEG00000013638/ENSFHEG00000002642/ENSFHEG00000004108/ENSFHEG00000003999/ENSFHEG00000005389","12":"0.7049757","_rn_":"GO:0009881"},{"1":"GO:0005833","2":"GO:0005833: hemoglobin complex","3":"11","4":"0.9571953","5":"2.300138","6":"7.545743e-09","7":"1.038168e-06","8":"1.038168e-06","9":"238","10":"tags=73%, list=1%, signal=72%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.7477397","_rn_":"GO:0005833"},{"1":"GO:0031720","2":"GO:0031720: haptoglobin binding","3":"11","4":"0.9571953","5":"2.300138","6":"7.545743e-09","7":"1.038168e-06","8":"1.038168e-06","9":"238","10":"tags=73%, list=1%, signal=72%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.7477397","_rn_":"GO:0031720"},{"1":"GO:0031838","2":"GO:0031838: haptoglobin-hemoglobin comp...","3":"11","4":"0.9571953","5":"2.300138","6":"7.545743e-09","7":"1.038168e-06","8":"1.038168e-06","9":"238","10":"tags=73%, list=1%, signal=72%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.7477397","_rn_":"GO:0031838"},{"1":"GO:0043177","2":"GO:0043177: organic acid binding","3":"11","4":"0.9571953","5":"2.300138","6":"7.545743e-09","7":"1.038168e-06","8":"1.038168e-06","9":"238","10":"tags=73%, list=1%, signal=72%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.7477397","_rn_":"GO:0043177"},{"1":"GO:0007602","2":"GO:0007602: phototransduction","3":"27","4":"-0.8188468","5":"-2.299515","6":"3.546148e-08","7":"4.181921e-06","8":"4.181921e-06","9":"869","10":"tags=67%, list=5%, signal=64%","11":"ENSFHEG00000011825/ENSFHEG00000000300/ENSFHEG00000016106/ENSFHEG00000009283/ENSFHEG00000021630/ENSFHEG00000022995/ENSFHEG00000012792/ENSFHEG00000002627/ENSFHEG00000005124/ENSFHEG00000017169/ENSFHEG00000012300/ENSFHEG00000014365/ENSFHEG00000002660/ENSFHEG00000013638/ENSFHEG00000002642/ENSFHEG00000004108/ENSFHEG00000003999/ENSFHEG00000005389","12":"0.7195128","_rn_":"GO:0007602"},{"1":"GO:0030553","2":"GO:0030553: cGMP binding","3":"19","4":"-0.8864628","5":"-2.260071","6":"7.477266e-09","7":"1.038168e-06","8":"1.038168e-06","9":"673","10":"tags=68%, list=4%, signal=66%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000019564/ENSFHEG00000009495/ENSFHEG00000011161/ENSFHEG00000006400/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661/ENSFHEG00000018352/ENSFHEG00000000240","12":"0.7477397","_rn_":"GO:0030553"},{"1":"GO:0001750","2":"GO:0001750: photoreceptor outer segment...","3":"16","4":"-0.8738038","5":"-2.222884","6":"5.146308e-07","7":"3.267906e-05","8":"3.267906e-05","9":"673","10":"tags=75%, list=4%, signal=72%","11":"ENSFHEG00000019888/ENSFHEG00000011934/ENSFHEG00000013561/ENSFHEG00000020043/ENSFHEG00000014067/ENSFHEG00000001075/ENSFHEG00000009495/ENSFHEG00000005288/ENSFHEG00000022616/ENSFHEG00000014231/ENSFHEG00000001461/ENSFHEG00000004108","12":"0.6594444","_rn_":"GO:0001750"},{"1":"GO:0044877","2":"GO:0044877: protein-containing complex ...","3":"20","4":"-0.8369754","5":"-2.210282","6":"4.754880e-07","7":"3.140123e-05","8":"3.140123e-05","9":"673","10":"tags=40%, list=4%, signal=39%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000009495/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661","12":"0.6749629","_rn_":"GO:0044877"},{"1":"GO:0006805","2":"GO:0006805: xenobiotic metabolic proces...","3":"20","4":"0.7828293","5":"2.188856","6":"2.352876e-04","7":"8.444779e-03","8":"8.444779e-03","9":"1314","10":"tags=50%, list=7%, signal=47%","11":"ENSFHEG00000017433/ENSFHEG00000023304/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000005718/ENSFHEG00000022891/ENSFHEG00000012913/ENSFHEG00000023315/ENSFHEG00000023297/ENSFHEG00000011667","12":"0.5188481","_rn_":"GO:0006805"},{"1":"GO:0007411","2":"GO:0007411: axon guidance","3":"184","4":"0.5103782","5":"2.175653","6":"8.218805e-09","7":"1.043788e-06","8":"1.043788e-06","9":"4103","10":"tags=48%, list=21%, signal=38%","11":"ENSFHEG00000002020/ENSFHEG00000014866/ENSFHEG00000023118/ENSFHEG00000001775/ENSFHEG00000016209/ENSFHEG00000007555/ENSFHEG00000015870/ENSFHEG00000002552/ENSFHEG00000010638/ENSFHEG00000004626/ENSFHEG00000022162/ENSFHEG00000015676/ENSFHEG00000021542/ENSFHEG00000002796/ENSFHEG00000008920/ENSFHEG00000023434/ENSFHEG00000011869/ENSFHEG00000020070/ENSFHEG00000018421/ENSFHEG00000016073/ENSFHEG00000008974/ENSFHEG00000015032/ENSFHEG00000016217/ENSFHEG00000018225/ENSFHEG00000000745/ENSFHEG00000000265/ENSFHEG00000010079/ENSFHEG00000006941/ENSFHEG00000016004/ENSFHEG00000011428/ENSFHEG00000016446/ENSFHEG00000012517/ENSFHEG00000000178/ENSFHEG00000017515/ENSFHEG00000002108/ENSFHEG00000020658/ENSFHEG00000006042/ENSFHEG00000001828/ENSFHEG00000011427/ENSFHEG00000012264/ENSFHEG00000000354/ENSFHEG00000017387/ENSFHEG00000020045/ENSFHEG00000019657/ENSFHEG00000018241/ENSFHEG00000022409/ENSFHEG00000011448/ENSFHEG00000017318/ENSFHEG00000005703/ENSFHEG00000020341/ENSFHEG00000015584/ENSFHEG00000019975/ENSFHEG00000020823/ENSFHEG00000004173/ENSFHEG00000006302/ENSFHEG00000017461/ENSFHEG00000006126/ENSFHEG00000022678/ENSFHEG00000017343/ENSFHEG00000015901/ENSFHEG00000012354/ENSFHEG00000018977/ENSFHEG00000000091/ENSFHEG00000002732/ENSFHEG00000002354/ENSFHEG00000022854/ENSFHEG00000005482/ENSFHEG00000014046/ENSFHEG00000002601/ENSFHEG00000008598/ENSFHEG00000017494/ENSFHEG00000020112/ENSFHEG00000006659/ENSFHEG00000011691/ENSFHEG00000007960/ENSFHEG00000021177/ENSFHEG00000009587/ENSFHEG00000002722/ENSFHEG00000017735/ENSFHEG00000003235/ENSFHEG00000020737/ENSFHEG00000015727/ENSFHEG00000020450/ENSFHEG00000019269/ENSFHEG00000020522/ENSFHEG00000002028/ENSFHEG00000018740/ENSFHEG00000017415","12":"0.7477397","_rn_":"GO:0007411"},{"1":"GO:0001917","2":"GO:0001917: photoreceptor inner segment...","3":"17","4":"-0.8489970","5":"-2.175125","6":"1.752693e-06","7":"1.033463e-04","8":"1.033463e-04","9":"722","10":"tags=65%, list=4%, signal=62%","11":"ENSFHEG00000002652/ENSFHEG00000011934/ENSFHEG00000013561/ENSFHEG00000018242/ENSFHEG00000014067/ENSFHEG00000018217/ENSFHEG00000001075/ENSFHEG00000020899/ENSFHEG00000005288/ENSFHEG00000001461/ENSFHEG00000008497","12":"0.6435518","_rn_":"GO:0001917"},{"1":"GO:0071466","2":"GO:0071466: cellular response to xenobi...","3":"10","4":"0.9132201","5":"2.168237","6":"3.831790e-06","7":"2.181478e-04","8":"2.181478e-04","9":"502","10":"tags=50%, list=3%, signal=49%","11":"ENSFHEG00000010510/ENSFHEG00000011110/ENSFHEG00000013730/ENSFHEG00000011299/ENSFHEG00000011930","12":"0.6105269","_rn_":"GO:0071466"},{"1":"GO:0008194","2":"GO:0008194: UDP-glycosyltransferase act...","3":"37","4":"0.6633478","5":"2.162133","6":"8.870922e-05","7":"3.755357e-03","8":"3.755357e-03","9":"1313","10":"tags=32%, list=7%, signal=30%","11":"ENSFHEG00000011240/ENSFHEG00000003604/ENSFHEG00000004509/ENSFHEG00000022471/ENSFHEG00000003607/ENSFHEG00000017911/ENSFHEG00000013296/ENSFHEG00000003592/ENSFHEG00000014969/ENSFHEG00000018697/ENSFHEG00000014960/ENSFHEG00000010851","12":"0.5384341","_rn_":"GO:0008194"},{"1":"GO:0042744","2":"GO:0042744: hydrogen peroxide catabolic...","3":"19","4":"0.7821014","5":"2.148827","6":"1.198167e-04","7":"4.741225e-03","8":"4.741225e-03","9":"238","10":"tags=42%, list=1%, signal=42%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965","12":"0.5384341","_rn_":"GO:0042744"},{"1":"GO:0098869","2":"GO:0098869: cellular oxidant detoxifica...","3":"48","4":"0.6237753","5":"2.144784","6":"2.904783e-05","7":"1.370228e-03","8":"1.370228e-03","9":"907","10":"tags=25%, list=5%, signal=24%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000000059/ENSFHEG00000017965/ENSFHEG00000014220/ENSFHEG00000006817/ENSFHEG00000006844","12":"0.5756103","_rn_":"GO:0098869"},{"1":"GO:0005221","2":"GO:0005221: intracellularly cyclic nucl...","3":"10","4":"-0.9423366","5":"-2.138339","6":"1.785003e-07","7":"1.473520e-05","8":"1.473520e-05","9":"673","10":"tags=80%, list=4%, signal=77%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000009495/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661","12":"0.6901325","_rn_":"GO:0005221"},{"1":"GO:0005222","2":"GO:0005222: intracellularly cAMP-activa...","3":"10","4":"-0.9423366","5":"-2.138339","6":"1.785003e-07","7":"1.473520e-05","8":"1.473520e-05","9":"673","10":"tags=80%, list=4%, signal=77%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000009495/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661","12":"0.6901325","_rn_":"GO:0005222"},{"1":"GO:0005223","2":"GO:0005223: intracellularly cGMP-activa...","3":"10","4":"-0.9423366","5":"-2.138339","6":"1.785003e-07","7":"1.473520e-05","8":"1.473520e-05","9":"673","10":"tags=80%, list=4%, signal=77%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000009495/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661","12":"0.6901325","_rn_":"GO:0005223"},{"1":"GO:0017071","2":"GO:0017071: intracellular cyclic nucleo...","3":"10","4":"-0.9423366","5":"-2.138339","6":"1.785003e-07","7":"1.473520e-05","8":"1.473520e-05","9":"673","10":"tags=80%, list=4%, signal=77%","11":"ENSFHEG00000019888/ENSFHEG00000010460/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000009495/ENSFHEG00000019981/ENSFHEG00000022616/ENSFHEG00000007661","12":"0.6901325","_rn_":"GO:0017071"},{"1":"GO:0005313","2":"GO:0005313: L-glutamate transmembrane t...","3":"22","4":"-0.7748121","5":"-2.086202","6":"1.785389e-05","7":"8.669638e-04","8":"8.669638e-04","9":"1448","10":"tags=55%, list=8%, signal=50%","11":"ENSFHEG00000008484/ENSFHEG00000000774/ENSFHEG00000021732/ENSFHEG00000013680/ENSFHEG00000015349/ENSFHEG00000014594/ENSFHEG00000020886/ENSFHEG00000021864/ENSFHEG00000019616/ENSFHEG00000022757/ENSFHEG00000006298/ENSFHEG00000011363","12":"0.5756103","_rn_":"GO:0005313"},{"1":"GO:0015020","2":"GO:0015020: glucuronosyltransferase act...","3":"12","4":"0.8539046","5":"2.080766","6":"1.206126e-04","7":"4.741225e-03","8":"4.741225e-03","9":"1313","10":"tags=58%, list=7%, signal=54%","11":"ENSFHEG00000011240/ENSFHEG00000003604/ENSFHEG00000022471/ENSFHEG00000003607/ENSFHEG00000013296/ENSFHEG00000003592/ENSFHEG00000010851","12":"0.5384341","_rn_":"GO:0015020"},{"1":"GO:0071526","2":"GO:0071526: semaphorin-plexin signaling...","3":"54","4":"0.5965947","5":"2.059443","6":"4.050201e-05","7":"1.857467e-03","8":"1.857467e-03","9":"5607","10":"tags=69%, list=29%, signal=49%","11":"ENSFHEG00000023118/ENSFHEG00000002552/ENSFHEG00000021542/ENSFHEG00000008920/ENSFHEG00000011869/ENSFHEG00000008974/ENSFHEG00000016217/ENSFHEG00000018225/ENSFHEG00000006941/ENSFHEG00000016592/ENSFHEG00000002108/ENSFHEG00000018278/ENSFHEG00000019657/ENSFHEG00000020341/ENSFHEG00000019975/ENSFHEG00000018977/ENSFHEG00000000091/ENSFHEG00000002354/ENSFHEG00000022854/ENSFHEG00000005482/ENSFHEG00000014046/ENSFHEG00000015727/ENSFHEG00000020450/ENSFHEG00000019269/ENSFHEG00000018740/ENSFHEG00000016604/ENSFHEG00000000511/ENSFHEG00000002602/ENSFHEG00000020462/ENSFHEG00000006669/ENSFHEG00000001250/ENSFHEG00000014299/ENSFHEG00000017851/ENSFHEG00000017941/ENSFHEG00000021636/ENSFHEG00000015846/ENSFHEG00000021701","12":"0.5573322","_rn_":"GO:0071526"},{"1":"GO:0004601","2":"GO:0004601: peroxidase activity","3":"33","4":"0.6405240","5":"2.054159","6":"2.473136e-04","7":"8.506558e-03","8":"8.506558e-03","9":"667","10":"tags=27%, list=3%, signal=26%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965/ENSFHEG00000014220","12":"0.4984931","_rn_":"GO:0004601"},{"1":"GO:0042446","2":"GO:0042446: hormone biosynthetic proces...","3":"10","4":"0.8498571","5":"2.017796","6":"2.451253e-04","7":"8.506558e-03","8":"8.506558e-03","9":"5","10":"tags=40%, list=0%, signal=40%","11":"ENSFHEG00000010510/ENSFHEG00000008855/ENSFHEG00000008848/ENSFHEG00000021655","12":"0.4984931","_rn_":"GO:0042446"},{"1":"GO:0005840","2":"GO:0005840: ribosome","3":"149","4":"-0.5269842","5":"-2.005148","6":"3.352699e-07","7":"2.306377e-05","8":"2.306377e-05","9":"7214","10":"tags=81%, list=38%, signal=51%","11":"ENSFHEG00000012375/ENSFHEG00000010344/ENSFHEG00000020130/ENSFHEG00000002357/ENSFHEG00000004052/ENSFHEG00000019585/ENSFHEG00000017230/ENSFHEG00000005347/ENSFHEG00000023082/ENSFHEG00000016164/ENSFHEG00000004165/ENSFHEG00000021729/ENSFHEG00000008998/ENSFHEG00000006406/ENSFHEG00000019280/ENSFHEG00000007108/ENSFHEG00000014813/ENSFHEG00000008862/ENSFHEG00000008785/ENSFHEG00000012201/ENSFHEG00000001180/ENSFHEG00000012666/ENSFHEG00000001013/ENSFHEG00000011267/ENSFHEG00000017083/ENSFHEG00000008153/ENSFHEG00000019557/ENSFHEG00000011863/ENSFHEG00000015395/ENSFHEG00000018419/ENSFHEG00000009770/ENSFHEG00000009674/ENSFHEG00000019364/ENSFHEG00000014391/ENSFHEG00000016925/ENSFHEG00000021722/ENSFHEG00000011386/ENSFHEG00000012296/ENSFHEG00000008343/ENSFHEG00000016636/ENSFHEG00000000987/ENSFHEG00000010978/ENSFHEG00000012964/ENSFHEG00000015425/ENSFHEG00000021489/ENSFHEG00000010405/ENSFHEG00000023451/ENSFHEG00000020373/ENSFHEG00000015082/ENSFHEG00000017861/ENSFHEG00000018673/ENSFHEG00000013642/ENSFHEG00000004769/ENSFHEG00000021842/ENSFHEG00000005903/ENSFHEG00000000576/ENSFHEG00000016172/ENSFHEG00000015527/ENSFHEG00000001361/ENSFHEG00000006859/ENSFHEG00000011673/ENSFHEG00000020810/ENSFHEG00000014168/ENSFHEG00000002174/ENSFHEG00000006122/ENSFHEG00000018360/ENSFHEG00000003767/ENSFHEG00000009134/ENSFHEG00000002154/ENSFHEG00000007399/ENSFHEG00000017602/ENSFHEG00000003210/ENSFHEG00000005395/ENSFHEG00000008898/ENSFHEG00000009336/ENSFHEG00000021179/ENSFHEG00000022887/ENSFHEG00000010653/ENSFHEG00000021406/ENSFHEG00000005855/ENSFHEG00000013987/ENSFHEG00000017908/ENSFHEG00000007473/ENSFHEG00000016569/ENSFHEG00000014518/ENSFHEG00000022081/ENSFHEG00000007732/ENSFHEG00000003126/ENSFHEG00000009211/ENSFHEG00000018917/ENSFHEG00000002153/ENSFHEG00000007507/ENSFHEG00000016772/ENSFHEG00000017368/ENSFHEG00000011849/ENSFHEG00000011422/ENSFHEG00000019826/ENSFHEG00000018810/ENSFHEG00000017457/ENSFHEG00000007607/ENSFHEG00000022624/ENSFHEG00000006746/ENSFHEG00000002192/ENSFHEG00000008856/ENSFHEG00000022227/ENSFHEG00000015521/ENSFHEG00000016348/ENSFHEG00000015359/ENSFHEG00000021155/ENSFHEG00000018829/ENSFHEG00000007519/ENSFHEG00000003291/ENSFHEG00000006596/ENSFHEG00000018811/ENSFHEG00000019075/ENSFHEG00000019674/ENSFHEG00000005603/ENSFHEG00000012925/ENSFHEG00000005117/ENSFHEG00000000005/ENSFHEG00000012029","12":"0.6749629","_rn_":"GO:0005840"},{"1":"GO:0031430","2":"GO:0031430: M band","3":"21","4":"-0.7513077","5":"-2.002978","6":"7.958918e-05","7":"3.457940e-03","8":"3.457940e-03","9":"4337","10":"tags=81%, list=23%, signal=63%","11":"ENSFHEG00000021761/ENSFHEG00000021767/ENSFHEG00000016955/ENSFHEG00000018958/ENSFHEG00000021745/ENSFHEG00000020245/ENSFHEG00000000217/ENSFHEG00000003011/ENSFHEG00000015891/ENSFHEG00000021824/ENSFHEG00000008681/ENSFHEG00000003278/ENSFHEG00000003250/ENSFHEG00000000563/ENSFHEG00000002271/ENSFHEG00000016931/ENSFHEG00000017091","12":"0.5384341","_rn_":"GO:0031430"},{"1":"GO:0006082","2":"GO:0006082: organic acid metabolic proc...","3":"15","4":"0.7606084","5":"1.995962","6":"1.005394e-03","7":"2.677267e-02","8":"2.677267e-02","9":"2384","10":"tags=60%, list=12%, signal=53%","11":"ENSFHEG00000023304/ENSFHEG00000011544/ENSFHEG00000019625/ENSFHEG00000022891/ENSFHEG00000023315/ENSFHEG00000023297/ENSFHEG00000011667/ENSFHEG00000004155/ENSFHEG00000021314","12":"0.4550599","_rn_":"GO:0006082"},{"1":"GO:0004364","2":"GO:0004364: glutathione transferase act...","3":"19","4":"0.7179789","5":"1.972650","6":"1.551315e-03","7":"3.607353e-02","8":"3.607353e-02","9":"925","10":"tags=37%, list=5%, signal=35%","11":"ENSFHEG00000023205/ENSFHEG00000005359/ENSFHEG00000000059/ENSFHEG00000015139/ENSFHEG00000006817/ENSFHEG00000006844/ENSFHEG00000023121","12":"0.4550599","_rn_":"GO:0004364"},{"1":"GO:0072562","2":"GO:0072562: blood microparticle","3":"14","4":"0.7691190","5":"1.972250","6":"1.114547e-03","7":"2.890543e-02","8":"2.890543e-02","9":"1315","10":"tags=71%, list=7%, signal=67%","11":"ENSFHEG00000002211/ENSFHEG00000018637/ENSFHEG00000001759/ENSFHEG00000001717/ENSFHEG00000002000/ENSFHEG00000001769/ENSFHEG00000001793/ENSFHEG00000017965/ENSFHEG00000016329/ENSFHEG00000003260","12":"0.4550599","_rn_":"GO:0072562"},{"1":"GO:0003735","2":"GO:0003735: structural constituent of r...","3":"142","4":"-0.5245059","5":"-1.971811","6":"1.020625e-06","7":"6.240931e-05","8":"6.240931e-05","9":"6997","10":"tags=80%, list=36%, signal=51%","11":"ENSFHEG00000004052/ENSFHEG00000019585/ENSFHEG00000017230/ENSFHEG00000005347/ENSFHEG00000023082/ENSFHEG00000016164/ENSFHEG00000004165/ENSFHEG00000021729/ENSFHEG00000008998/ENSFHEG00000006406/ENSFHEG00000019280/ENSFHEG00000007108/ENSFHEG00000014813/ENSFHEG00000008862/ENSFHEG00000008785/ENSFHEG00000000203/ENSFHEG00000012201/ENSFHEG00000001180/ENSFHEG00000011107/ENSFHEG00000012666/ENSFHEG00000001013/ENSFHEG00000011267/ENSFHEG00000017083/ENSFHEG00000008153/ENSFHEG00000019557/ENSFHEG00000011863/ENSFHEG00000018419/ENSFHEG00000009770/ENSFHEG00000009674/ENSFHEG00000019364/ENSFHEG00000014391/ENSFHEG00000021722/ENSFHEG00000011386/ENSFHEG00000012296/ENSFHEG00000008343/ENSFHEG00000016636/ENSFHEG00000000987/ENSFHEG00000010978/ENSFHEG00000012964/ENSFHEG00000015425/ENSFHEG00000021489/ENSFHEG00000010405/ENSFHEG00000023451/ENSFHEG00000015082/ENSFHEG00000017861/ENSFHEG00000018673/ENSFHEG00000013642/ENSFHEG00000004769/ENSFHEG00000021842/ENSFHEG00000000576/ENSFHEG00000016172/ENSFHEG00000015527/ENSFHEG00000001361/ENSFHEG00000006859/ENSFHEG00000011673/ENSFHEG00000020810/ENSFHEG00000014168/ENSFHEG00000006122/ENSFHEG00000018360/ENSFHEG00000003767/ENSFHEG00000009134/ENSFHEG00000002154/ENSFHEG00000007399/ENSFHEG00000017602/ENSFHEG00000003210/ENSFHEG00000005395/ENSFHEG00000010858/ENSFHEG00000008898/ENSFHEG00000009336/ENSFHEG00000021179/ENSFHEG00000022887/ENSFHEG00000019735/ENSFHEG00000002470/ENSFHEG00000010653/ENSFHEG00000021406/ENSFHEG00000005855/ENSFHEG00000013987/ENSFHEG00000017908/ENSFHEG00000022153/ENSFHEG00000007473/ENSFHEG00000016569/ENSFHEG00000014518/ENSFHEG00000022081/ENSFHEG00000007732/ENSFHEG00000003126/ENSFHEG00000009211/ENSFHEG00000018917/ENSFHEG00000007507/ENSFHEG00000016772/ENSFHEG00000017368/ENSFHEG00000011849/ENSFHEG00000019826/ENSFHEG00000018810/ENSFHEG00000007607/ENSFHEG00000022624/ENSFHEG00000006746/ENSFHEG00000002192/ENSFHEG00000008856/ENSFHEG00000022227/ENSFHEG00000015521/ENSFHEG00000016348/ENSFHEG00000015359/ENSFHEG00000018324/ENSFHEG00000018829/ENSFHEG00000007519/ENSFHEG00000003291/ENSFHEG00000006596/ENSFHEG00000018811/ENSFHEG00000019075/ENSFHEG00000005603/ENSFHEG00000019970/ENSFHEG00000005117/ENSFHEG00000000005/ENSFHEG00000012029","12":"0.6435518","_rn_":"GO:0003735"},{"1":"GO:0030018","2":"GO:0030018: Z disc","3":"55","4":"-0.5990838","5":"-1.958986","6":"1.270418e-04","7":"4.877815e-03","8":"4.877815e-03","9":"3457","10":"tags=58%, list=18%, signal=48%","11":"ENSFHEG00000021738/ENSFHEG00000017268/ENSFHEG00000000246/ENSFHEG00000020061/ENSFHEG00000014826/ENSFHEG00000006782/ENSFHEG00000020030/ENSFHEG00000000435/ENSFHEG00000004763/ENSFHEG00000016870/ENSFHEG00000004466/ENSFHEG00000022077/ENSFHEG00000000297/ENSFHEG00000018418/ENSFHEG00000016597/ENSFHEG00000006785/ENSFHEG00000014433/ENSFHEG00000021688/ENSFHEG00000008761/ENSFHEG00000006479/ENSFHEG00000021706/ENSFHEG00000004704/ENSFHEG00000011803/ENSFHEG00000010174/ENSFHEG00000017681/ENSFHEG00000022329/ENSFHEG00000009976/ENSFHEG00000013967/ENSFHEG00000010245/ENSFHEG00000003652/ENSFHEG00000022088/ENSFHEG00000013960","12":"0.5188481","_rn_":"GO:0030018"},{"1":"GO:0015813","2":"GO:0015813: L-glutamate transmembrane t...","3":"18","4":"-0.7608567","5":"-1.952478","6":"4.182653e-04","7":"1.333142e-02","8":"1.333142e-02","9":"1448","10":"tags=56%, list=8%, signal=51%","11":"ENSFHEG00000008484/ENSFHEG00000000774/ENSFHEG00000021732/ENSFHEG00000013680/ENSFHEG00000015349/ENSFHEG00000014594/ENSFHEG00000020886/ENSFHEG00000021864/ENSFHEG00000019616/ENSFHEG00000022757","12":"0.4984931","_rn_":"GO:0015813"},{"1":"GO:0031982","2":"GO:0031982: vesicle","3":"26","4":"0.6585365","5":"1.948276","6":"1.730802e-03","7":"3.914457e-02","8":"3.914457e-02","9":"1812","10":"tags=46%, list=9%, signal=42%","11":"ENSFHEG00000008195/ENSFHEG00000013847/ENSFHEG00000003875/ENSFHEG00000018545/ENSFHEG00000005406/ENSFHEG00000021056/ENSFHEG00000003881/ENSFHEG00000005661/ENSFHEG00000022682/ENSFHEG00000021045/ENSFHEG00000022964/ENSFHEG00000021031","12":"0.4550599","_rn_":"GO:0031982"},{"1":"GO:0005523","2":"GO:0005523: tropomyosin binding","3":"16","4":"-0.7648521","5":"-1.945720","6":"5.250636e-04","7":"1.520842e-02","8":"1.520842e-02","9":"2199","10":"tags=69%, list=11%, signal=61%","11":"ENSFHEG00000016560/ENSFHEG00000013694/ENSFHEG00000017375/ENSFHEG00000006322/ENSFHEG00000018380/ENSFHEG00000009464/ENSFHEG00000000860/ENSFHEG00000021847/ENSFHEG00000009099/ENSFHEG00000009020/ENSFHEG00000000227","12":"0.4772708","_rn_":"GO:0005523"},{"1":"GO:0002052","2":"GO:0002052: positive regulation of neur...","3":"13","4":"0.7562909","5":"1.939311","6":"1.403924e-03","7":"3.359244e-02","8":"3.359244e-02","9":"1872","10":"tags=54%, list=10%, signal=49%","11":"ENSFHEG00000022147/ENSFHEG00000010495/ENSFHEG00000018530/ENSFHEG00000002640/ENSFHEG00000007286/ENSFHEG00000007688/ENSFHEG00000003454","12":"0.4550599","_rn_":"GO:0002052"},{"1":"GO:0030527","2":"GO:0030527: structural constituent of c...","3":"29","4":"-0.6750936","5":"-1.938285","6":"6.422486e-04","7":"1.828194e-02","8":"1.828194e-02","9":"2508","10":"tags=41%, list=13%, signal=36%","11":"ENSFHEG00000013204/ENSFHEG00000006561/ENSFHEG00000022936/ENSFHEG00000011044/ENSFHEG00000009700/ENSFHEG00000010821/ENSFHEG00000003226/ENSFHEG00000010826/ENSFHEG00000006861/ENSFHEG00000010805/ENSFHEG00000010175/ENSFHEG00000010844","12":"0.4772708","_rn_":"GO:0030527"},{"1":"GO:0005861","2":"GO:0005861: troponin complex","3":"21","4":"-0.7152240","5":"-1.906779","6":"4.919377e-04","7":"1.491051e-02","8":"1.491051e-02","9":"2900","10":"tags=76%, list=15%, signal=65%","11":"ENSFHEG00000006404/ENSFHEG00000009249/ENSFHEG00000005670/ENSFHEG00000021068/ENSFHEG00000017375/ENSFHEG00000006322/ENSFHEG00000006396/ENSFHEG00000009464/ENSFHEG00000000860/ENSFHEG00000009222/ENSFHEG00000009184/ENSFHEG00000009020/ENSFHEG00000006369/ENSFHEG00000000227/ENSFHEG00000000657/ENSFHEG00000006387","12":"0.4772708","_rn_":"GO:0005861"},{"1":"GO:0045214","2":"GO:0045214: sarcomere organization","3":"48","4":"-0.6033688","5":"-1.898615","6":"1.804687e-04","7":"6.771680e-03","8":"6.771680e-03","9":"4337","10":"tags=67%, list=23%, signal=52%","11":"ENSFHEG00000021761/ENSFHEG00000021767/ENSFHEG00000016955/ENSFHEG00000014525/ENSFHEG00000001243/ENSFHEG00000018958/ENSFHEG00000003676/ENSFHEG00000006262/ENSFHEG00000014826/ENSFHEG00000023058/ENSFHEG00000021745/ENSFHEG00000023073/ENSFHEG00000020245/ENSFHEG00000000435/ENSFHEG00000000217/ENSFHEG00000003011/ENSFHEG00000017375/ENSFHEG00000015891/ENSFHEG00000006322/ENSFHEG00000021824/ENSFHEG00000008681/ENSFHEG00000009464/ENSFHEG00000003278/ENSFHEG00000003250/ENSFHEG00000000860/ENSFHEG00000000563/ENSFHEG00000022329/ENSFHEG00000009020/ENSFHEG00000002271/ENSFHEG00000016931/ENSFHEG00000000227/ENSFHEG00000017091","12":"0.5188481","_rn_":"GO:0045214"},{"1":"GO:0009888","2":"GO:0009888: tissue development","3":"35","4":"0.5917422","5":"1.889052","6":"1.616753e-03","7":"3.707303e-02","8":"3.707303e-02","9":"944","10":"tags=31%, list=5%, signal=30%","11":"ENSFHEG00000002020/ENSFHEG00000001440/ENSFHEG00000002114/ENSFHEG00000016209/ENSFHEG00000007555/ENSFHEG00000015870/ENSFHEG00000021873/ENSFHEG00000003658/ENSFHEG00000015676/ENSFHEG00000010775/ENSFHEG00000001926","12":"0.4550599","_rn_":"GO:0009888"},{"1":"GO:0005743","2":"GO:0005743: mitochondrial inner membran...","3":"229","4":"-0.4819688","5":"-1.887907","6":"1.647909e-07","7":"1.473520e-05","8":"1.473520e-05","9":"4526","10":"tags=47%, list=24%, signal=36%","11":"ENSFHEG00000002531/ENSFHEG00000006619/ENSFHEG00000002603/ENSFHEG00000004954/ENSFHEG00000020481/ENSFHEG00000016582/ENSFHEG00000013144/ENSFHEG00000014501/ENSFHEG00000021465/ENSFHEG00000007348/ENSFHEG00000008509/ENSFHEG00000009448/ENSFHEG00000012152/ENSFHEG00000018058/ENSFHEG00000011837/ENSFHEG00000013526/ENSFHEG00000017711/ENSFHEG00000012101/ENSFHEG00000022511/ENSFHEG00000018635/ENSFHEG00000007791/ENSFHEG00000022863/ENSFHEG00000000352/ENSFHEG00000013326/ENSFHEG00000018142/ENSFHEG00000004758/ENSFHEG00000020166/ENSFHEG00000022907/ENSFHEG00000005778/ENSFHEG00000013267/ENSFHEG00000000204/ENSFHEG00000002274/ENSFHEG00000004167/ENSFHEG00000000235/ENSFHEG00000002718/ENSFHEG00000004262/ENSFHEG00000022617/ENSFHEG00000020521/ENSFHEG00000008652/ENSFHEG00000009413/ENSFHEG00000016099/ENSFHEG00000020365/ENSFHEG00000010550/ENSFHEG00000002946/ENSFHEG00000003134/ENSFHEG00000009491/ENSFHEG00000021228/ENSFHEG00000019961/ENSFHEG00000000948/ENSFHEG00000006493/ENSFHEG00000004494/ENSFHEG00000004703/ENSFHEG00000005936/ENSFHEG00000003533/ENSFHEG00000010832/ENSFHEG00000003702/ENSFHEG00000020071/ENSFHEG00000005082/ENSFHEG00000013448/ENSFHEG00000004969/ENSFHEG00000016913/ENSFHEG00000020336/ENSFHEG00000018026/ENSFHEG00000012356/ENSFHEG00000012880/ENSFHEG00000004421/ENSFHEG00000014940/ENSFHEG00000002845/ENSFHEG00000021718/ENSFHEG00000006911/ENSFHEG00000019017/ENSFHEG00000018506/ENSFHEG00000009521/ENSFHEG00000015720/ENSFHEG00000020868/ENSFHEG00000012551/ENSFHEG00000015407/ENSFHEG00000016834/ENSFHEG00000005922/ENSFHEG00000002186/ENSFHEG00000013387/ENSFHEG00000012188/ENSFHEG00000008915/ENSFHEG00000006257/ENSFHEG00000004800/ENSFHEG00000012378/ENSFHEG00000015711/ENSFHEG00000010434/ENSFHEG00000015180/ENSFHEG00000000774/ENSFHEG00000001814/ENSFHEG00000018903/ENSFHEG00000006864/ENSFHEG00000015422/ENSFHEG00000013316/ENSFHEG00000020457/ENSFHEG00000011162/ENSFHEG00000002239/ENSFHEG00000021945/ENSFHEG00000018518/ENSFHEG00000014594/ENSFHEG00000008208/ENSFHEG00000022306/ENSFHEG00000021864/ENSFHEG00000022456/ENSFHEG00000021390/ENSFHEG00000000990/ENSFHEG00000015574","12":"0.6901325","_rn_":"GO:0005743"},{"1":"GO:0001664","2":"GO:0001664: G protein-coupled receptor ...","3":"38","4":"-0.6215194","5":"-1.880783","6":"3.691411e-04","7":"1.243779e-02","8":"1.243779e-02","9":"881","10":"tags=21%, list=5%, signal=20%","11":"ENSFHEG00000021032/ENSFHEG00000014067/ENSFHEG00000001075/ENSFHEG00000005288/ENSFHEG00000009632/ENSFHEG00000016034/ENSFHEG00000020337/ENSFHEG00000010541","12":"0.4984931","_rn_":"GO:0001664"},{"1":"GO:0005246","2":"GO:0005246: calcium channel regulator a...","3":"20","4":"-0.7110145","5":"-1.877645","6":"1.155517e-03","7":"2.890543e-02","8":"2.890543e-02","9":"2503","10":"tags=55%, list=13%, signal=48%","11":"ENSFHEG00000017963/ENSFHEG00000014486/ENSFHEG00000003032/ENSFHEG00000022760/ENSFHEG00000001723/ENSFHEG00000016042/ENSFHEG00000012927/ENSFHEG00000013913/ENSFHEG00000021325/ENSFHEG00000017036/ENSFHEG00000014261","12":"0.4550599","_rn_":"GO:0005246"},{"1":"GO:0002376","2":"GO:0002376: immune system process","3":"28","4":"-0.6579038","5":"-1.874846","6":"1.154841e-03","7":"2.890543e-02","8":"2.890543e-02","9":"2252","10":"tags=46%, list=12%, signal=41%","11":"ENSFHEG00000016178/ENSFHEG00000021238/ENSFHEG00000002859/ENSFHEG00000015261/ENSFHEG00000009762/ENSFHEG00000003215/ENSFHEG00000014786/ENSFHEG00000016658/ENSFHEG00000022560/ENSFHEG00000010327/ENSFHEG00000010244/ENSFHEG00000021914/ENSFHEG00000010081","12":"0.4550599","_rn_":"GO:0002376"},{"1":"GO:0000786","2":"GO:0000786: nucleosome","3":"33","4":"-0.6353371","5":"-1.872443","6":"4.131961e-04","7":"1.333142e-02","8":"1.333142e-02","9":"1906","10":"tags=33%, list=10%, signal=30%","11":"ENSFHEG00000006561/ENSFHEG00000022936/ENSFHEG00000011044/ENSFHEG00000009700/ENSFHEG00000010821/ENSFHEG00000003226/ENSFHEG00000010826/ENSFHEG00000006861/ENSFHEG00000010805/ENSFHEG00000010175/ENSFHEG00000010844","12":"0.4984931","_rn_":"GO:0000786"},{"1":"GO:0042572","2":"GO:0042572: retinol metabolic process","3":"15","4":"-0.7544394","5":"-1.864359","6":"1.266189e-03","7":"3.074232e-02","8":"3.074232e-02","9":"2380","10":"tags=47%, list=12%, signal=41%","11":"ENSFHEG00000013334/ENSFHEG00000020850/ENSFHEG00000014887/ENSFHEG00000004615/ENSFHEG00000002095/ENSFHEG00000013177/ENSFHEG00000011303","12":"0.4550599","_rn_":"GO:0042572"},{"1":"GO:0043409","2":"GO:0043409: negative regulation of MAPK...","3":"23","4":"-0.6799071","5":"-1.848047","6":"1.445175e-03","7":"3.408549e-02","8":"3.408549e-02","9":"1926","10":"tags=48%, list=10%, signal=43%","11":"ENSFHEG00000021610/ENSFHEG00000011344/ENSFHEG00000012897/ENSFHEG00000013495/ENSFHEG00000011335/ENSFHEG00000003973/ENSFHEG00000008331/ENSFHEG00000003461/ENSFHEG00000008322/ENSFHEG00000011342/ENSFHEG00000011328","12":"0.4550599","_rn_":"GO:0043409"},{"1":"GO:0008138","2":"GO:0008138: protein tyrosine/serine/thr...","3":"11","4":"-0.8106755","5":"-1.845897","6":"7.362364e-04","7":"2.060214e-02","8":"2.060214e-02","9":"1883","10":"tags=73%, list=10%, signal=66%","11":"ENSFHEG00000011344/ENSFHEG00000013495/ENSFHEG00000008297/ENSFHEG00000011335/ENSFHEG00000008331/ENSFHEG00000008322/ENSFHEG00000011342/ENSFHEG00000011328","12":"0.4772708","_rn_":"GO:0008138"},{"1":"GO:0022625","2":"GO:0022625: cytosolic large ribosomal s...","3":"33","4":"-0.6204119","5":"-1.828456","6":"8.598417e-04","7":"2.327211e-02","8":"2.327211e-02","9":"6844","10":"tags=91%, list=36%, signal=59%","11":"ENSFHEG00000004165/ENSFHEG00000008998/ENSFHEG00000008862/ENSFHEG00000008785/ENSFHEG00000011267/ENSFHEG00000017083/ENSFHEG00000011863/ENSFHEG00000009770/ENSFHEG00000019364/ENSFHEG00000014391/ENSFHEG00000015425/ENSFHEG00000018673/ENSFHEG00000013642/ENSFHEG00000021842/ENSFHEG00000000576/ENSFHEG00000015527/ENSFHEG00000001361/ENSFHEG00000020810/ENSFHEG00000014168/ENSFHEG00000006122/ENSFHEG00000003767/ENSFHEG00000002154/ENSFHEG00000017602/ENSFHEG00000008898/ENSFHEG00000017908/ENSFHEG00000018917/ENSFHEG00000007607/ENSFHEG00000018324/ENSFHEG00000006596/ENSFHEG00000012029","12":"0.4772708","_rn_":"GO:0022625"},{"1":"GO:0016460","2":"GO:0016460: myosin II complex","3":"40","4":"-0.6000968","5":"-1.827051","6":"7.525453e-04","7":"2.070754e-02","8":"2.070754e-02","9":"3879","10":"tags=50%, list=20%, signal=40%","11":"ENSFHEG00000018047/ENSFHEG00000001243/ENSFHEG00000020657/ENSFHEG00000003027/ENSFHEG00000015980/ENSFHEG00000000692/ENSFHEG00000004388/ENSFHEG00000009481/ENSFHEG00000004558/ENSFHEG00000011004/ENSFHEG00000016420/ENSFHEG00000016527/ENSFHEG00000012103/ENSFHEG00000007967/ENSFHEG00000013851/ENSFHEG00000015524/ENSFHEG00000008428/ENSFHEG00000015636/ENSFHEG00000015646/ENSFHEG00000008957","12":"0.4772708","_rn_":"GO:0016460"},{"1":"GO:0071376","2":"GO:0071376: cellular response to cortic...","3":"14","4":"-0.7515174","5":"-1.825466","6":"1.996736e-03","7":"4.395481e-02","8":"4.395481e-02","9":"761","10":"tags=21%, list=4%, signal=21%","11":"ENSFHEG00000008943/ENSFHEG00000006822/ENSFHEG00000006045","12":"0.4317077","_rn_":"GO:0071376"},{"1":"GO:0009887","2":"GO:0009887: animal organ morphogenesis","3":"42","4":"0.5350342","5":"1.782291","6":"1.200732e-03","7":"2.958818e-02","8":"2.958818e-02","9":"902","10":"tags=26%, list=5%, signal=25%","11":"ENSFHEG00000014729/ENSFHEG00000002020/ENSFHEG00000011023/ENSFHEG00000002114/ENSFHEG00000016209/ENSFHEG00000007555/ENSFHEG00000015870/ENSFHEG00000003658/ENSFHEG00000007413/ENSFHEG00000015676/ENSFHEG00000010775","12":"0.4550599","_rn_":"GO:0009887"},{"1":"GO:0005216","2":"GO:0005216: monoatomic ion channel acti...","3":"247","4":"-0.4419376","5":"-1.769192","6":"5.166512e-06","7":"2.843304e-04","8":"2.843304e-04","9":"2630","10":"tags=28%, list=14%, signal=25%","11":"ENSFHEG00000022831/ENSFHEG00000001714/ENSFHEG00000015951/ENSFHEG00000015880/ENSFHEG00000012950/ENSFHEG00000015833/ENSFHEG00000014159/ENSFHEG00000008874/ENSFHEG00000005240/ENSFHEG00000013020/ENSFHEG00000020314/ENSFHEG00000006696/ENSFHEG00000009217/ENSFHEG00000019999/ENSFHEG00000005937/ENSFHEG00000023428/ENSFHEG00000018356/ENSFHEG00000019522/ENSFHEG00000011179/ENSFHEG00000007298/ENSFHEG00000023195/ENSFHEG00000001960/ENSFHEG00000008737/ENSFHEG00000007317/ENSFHEG00000014095/ENSFHEG00000015618/ENSFHEG00000015855/ENSFHEG00000017472/ENSFHEG00000022559/ENSFHEG00000015318/ENSFHEG00000018016/ENSFHEG00000017534/ENSFHEG00000011978/ENSFHEG00000006818/ENSFHEG00000003093/ENSFHEG00000002776/ENSFHEG00000015478/ENSFHEG00000009512/ENSFHEG00000010938/ENSFHEG00000019875/ENSFHEG00000019888/ENSFHEG00000011248/ENSFHEG00000010670/ENSFHEG00000001442/ENSFHEG00000013440/ENSFHEG00000010460/ENSFHEG00000018490/ENSFHEG00000023270/ENSFHEG00000014138/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000022115/ENSFHEG00000005958/ENSFHEG00000015491/ENSFHEG00000003996/ENSFHEG00000015564/ENSFHEG00000005848/ENSFHEG00000019981/ENSFHEG00000002610/ENSFHEG00000014195/ENSFHEG00000018943/ENSFHEG00000022616/ENSFHEG00000007661/ENSFHEG00000002272/ENSFHEG00000008696/ENSFHEG00000011546/ENSFHEG00000000939/ENSFHEG00000014293/ENSFHEG00000006306/ENSFHEG00000002397","12":"0.6105269","_rn_":"GO:0005216"},{"1":"GO:0005230","2":"GO:0005230: extracellular ligand-gated ...","3":"61","4":"-0.5261016","5":"-1.757771","6":"1.958364e-03","7":"4.369268e-02","8":"4.369268e-02","9":"4251","10":"tags=48%, list=22%, signal=37%","11":"ENSFHEG00000004369/ENSFHEG00000010673/ENSFHEG00000004328/ENSFHEG00000002617/ENSFHEG00000002379/ENSFHEG00000013310/ENSFHEG00000011536/ENSFHEG00000013926/ENSFHEG00000021075/ENSFHEG00000004085/ENSFHEG00000015951/ENSFHEG00000015880/ENSFHEG00000015833/ENSFHEG00000014159/ENSFHEG00000020314/ENSFHEG00000019999/ENSFHEG00000014095/ENSFHEG00000015855/ENSFHEG00000003093/ENSFHEG00000002776/ENSFHEG00000015478/ENSFHEG00000010938/ENSFHEG00000010670/ENSFHEG00000013440/ENSFHEG00000014138/ENSFHEG00000003996/ENSFHEG00000014195/ENSFHEG00000002272/ENSFHEG00000000939","12":"0.4317077","_rn_":"GO:0005230"},{"1":"GO:0034220","2":"GO:0034220: monoatomic ion transmembran...","3":"244","4":"-0.4320386","5":"-1.728013","6":"1.389926e-05","7":"6.953840e-04","8":"6.953840e-04","9":"2712","10":"tags=28%, list=14%, signal=25%","11":"ENSFHEG00000003408/ENSFHEG00000013532/ENSFHEG00000004617/ENSFHEG00000001714/ENSFHEG00000015951/ENSFHEG00000015880/ENSFHEG00000012950/ENSFHEG00000015833/ENSFHEG00000014159/ENSFHEG00000008874/ENSFHEG00000007335/ENSFHEG00000013020/ENSFHEG00000012944/ENSFHEG00000018506/ENSFHEG00000000364/ENSFHEG00000020314/ENSFHEG00000009217/ENSFHEG00000019999/ENSFHEG00000021814/ENSFHEG00000018356/ENSFHEG00000016648/ENSFHEG00000011225/ENSFHEG00000007650/ENSFHEG00000011179/ENSFHEG00000008124/ENSFHEG00000007298/ENSFHEG00000001960/ENSFHEG00000014095/ENSFHEG00000015855/ENSFHEG00000004135/ENSFHEG00000018016/ENSFHEG00000011978/ENSFHEG00000022584/ENSFHEG00000003093/ENSFHEG00000002776/ENSFHEG00000015478/ENSFHEG00000000368/ENSFHEG00000010938/ENSFHEG00000019875/ENSFHEG00000019888/ENSFHEG00000010670/ENSFHEG00000001442/ENSFHEG00000020886/ENSFHEG00000012591/ENSFHEG00000013440/ENSFHEG00000010460/ENSFHEG00000018490/ENSFHEG00000014138/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000022757/ENSFHEG00000000595/ENSFHEG00000003996/ENSFHEG00000011989/ENSFHEG00000009495/ENSFHEG00000004310/ENSFHEG00000019981/ENSFHEG00000002610/ENSFHEG00000014195/ENSFHEG00000018943/ENSFHEG00000022616/ENSFHEG00000007661/ENSFHEG00000002272/ENSFHEG00000011546/ENSFHEG00000000939/ENSFHEG00000022581/ENSFHEG00000009398/ENSFHEG00000014293/ENSFHEG00000014432","12":"0.5933255","_rn_":"GO:0034220"},{"1":"GO:0009653","2":"GO:0009653: anatomical structure morpho...","3":"156","4":"0.4077631","5":"1.714066","6":"4.967159e-04","7":"1.491051e-02","8":"1.491051e-02","9":"4098","10":"tags=44%, list=21%, signal=35%","11":"ENSFHEG00000014747/ENSFHEG00000018868/ENSFHEG00000021335/ENSFHEG00000007698/ENSFHEG00000006796/ENSFHEG00000007409/ENSFHEG00000008356/ENSFHEG00000003262/ENSFHEG00000004823/ENSFHEG00000014487/ENSFHEG00000013776/ENSFHEG00000003272/ENSFHEG00000006656/ENSFHEG00000002509/ENSFHEG00000006751/ENSFHEG00000013753/ENSFHEG00000008082/ENSFHEG00000013722/ENSFHEG00000005631/ENSFHEG00000013740/ENSFHEG00000007008/ENSFHEG00000017607/ENSFHEG00000007019/ENSFHEG00000017893/ENSFHEG00000020053/ENSFHEG00000004427/ENSFHEG00000003449/ENSFHEG00000013888/ENSFHEG00000000096/ENSFHEG00000006632/ENSFHEG00000017577/ENSFHEG00000018316/ENSFHEG00000005040/ENSFHEG00000006940/ENSFHEG00000006526/ENSFHEG00000003624/ENSFHEG00000012531/ENSFHEG00000016888/ENSFHEG00000022637/ENSFHEG00000017675/ENSFHEG00000011947/ENSFHEG00000011939/ENSFHEG00000000040/ENSFHEG00000004980/ENSFHEG00000006678/ENSFHEG00000013874/ENSFHEG00000006925/ENSFHEG00000010445/ENSFHEG00000005614/ENSFHEG00000022380/ENSFHEG00000002026/ENSFHEG00000001396/ENSFHEG00000017565/ENSFHEG00000014925/ENSFHEG00000003203/ENSFHEG00000008037/ENSFHEG00000005700/ENSFHEG00000018245/ENSFHEG00000009587/ENSFHEG00000022648/ENSFHEG00000021950/ENSFHEG00000003024/ENSFHEG00000002999/ENSFHEG00000010067/ENSFHEG00000014164/ENSFHEG00000001408/ENSFHEG00000006695/ENSFHEG00000020116/ENSFHEG00000018001","12":"0.4772708","_rn_":"GO:0009653"},{"1":"GO:0007156","2":"GO:0007156: homophilic cell adhesion vi...","3":"156","4":"0.4072296","5":"1.711823","6":"5.069048e-04","7":"1.494464e-02","8":"1.494464e-02","9":"4098","10":"tags=46%, list=21%, signal=37%","11":"ENSFHEG00000021335/ENSFHEG00000007698/ENSFHEG00000006796/ENSFHEG00000003262/ENSFHEG00000004823/ENSFHEG00000014487/ENSFHEG00000018348/ENSFHEG00000013776/ENSFHEG00000017646/ENSFHEG00000003272/ENSFHEG00000006656/ENSFHEG00000004447/ENSFHEG00000002509/ENSFHEG00000003243/ENSFHEG00000010638/ENSFHEG00000006751/ENSFHEG00000022162/ENSFHEG00000013753/ENSFHEG00000008082/ENSFHEG00000013722/ENSFHEG00000022123/ENSFHEG00000013740/ENSFHEG00000007008/ENSFHEG00000006543/ENSFHEG00000017607/ENSFHEG00000007019/ENSFHEG00000017893/ENSFHEG00000009681/ENSFHEG00000016073/ENSFHEG00000007142/ENSFHEG00000003449/ENSFHEG00000013888/ENSFHEG00000000745/ENSFHEG00000004956/ENSFHEG00000000096/ENSFHEG00000006632/ENSFHEG00000017577/ENSFHEG00000018316/ENSFHEG00000005040/ENSFHEG00000006940/ENSFHEG00000006526/ENSFHEG00000017515/ENSFHEG00000003624/ENSFHEG00000016888/ENSFHEG00000017675/ENSFHEG00000011947/ENSFHEG00000011939/ENSFHEG00000003523/ENSFHEG00000003922/ENSFHEG00000004980/ENSFHEG00000006678/ENSFHEG00000013874/ENSFHEG00000006925/ENSFHEG00000010445/ENSFHEG00000018475/ENSFHEG00000023374/ENSFHEG00000001424/ENSFHEG00000018473/ENSFHEG00000017565/ENSFHEG00000008598/ENSFHEG00000017480/ENSFHEG00000010675/ENSFHEG00000014275/ENSFHEG00000010694/ENSFHEG00000009587/ENSFHEG00000002722/ENSFHEG00000021950/ENSFHEG00000002999/ENSFHEG00000010067/ENSFHEG00000014164/ENSFHEG00000006695/ENSFHEG00000018001","12":"0.4772708","_rn_":"GO:0007156"},{"1":"GO:0006811","2":"GO:0006811: monoatomic ion transport","3":"327","4":"-0.4038327","5":"-1.664728","6":"6.854782e-06","7":"3.536639e-04","8":"3.536639e-04","9":"2630","10":"tags=26%, list=14%, signal=23%","11":"ENSFHEG00000022831/ENSFHEG00000001714/ENSFHEG00000015642/ENSFHEG00000015951/ENSFHEG00000015880/ENSFHEG00000012950/ENSFHEG00000015833/ENSFHEG00000014159/ENSFHEG00000008874/ENSFHEG00000005240/ENSFHEG00000009456/ENSFHEG00000013020/ENSFHEG00000013432/ENSFHEG00000000405/ENSFHEG00000018506/ENSFHEG00000020314/ENSFHEG00000006696/ENSFHEG00000009217/ENSFHEG00000019999/ENSFHEG00000011382/ENSFHEG00000005937/ENSFHEG00000023428/ENSFHEG00000002157/ENSFHEG00000008478/ENSFHEG00000018356/ENSFHEG00000019522/ENSFHEG00000023128/ENSFHEG00000011179/ENSFHEG00000007298/ENSFHEG00000023195/ENSFHEG00000001960/ENSFHEG00000000675/ENSFHEG00000008737/ENSFHEG00000007317/ENSFHEG00000014095/ENSFHEG00000015618/ENSFHEG00000015855/ENSFHEG00000017472/ENSFHEG00000022559/ENSFHEG00000015318/ENSFHEG00000018016/ENSFHEG00000022686/ENSFHEG00000017534/ENSFHEG00000011978/ENSFHEG00000006818/ENSFHEG00000003093/ENSFHEG00000002776/ENSFHEG00000015478/ENSFHEG00000009512/ENSFHEG00000010938/ENSFHEG00000019875/ENSFHEG00000017016/ENSFHEG00000019888/ENSFHEG00000011248/ENSFHEG00000010670/ENSFHEG00000001442/ENSFHEG00000013440/ENSFHEG00000010460/ENSFHEG00000018490/ENSFHEG00000023270/ENSFHEG00000022209/ENSFHEG00000014138/ENSFHEG00000020043/ENSFHEG00000017354/ENSFHEG00000022115/ENSFHEG00000005958/ENSFHEG00000015491/ENSFHEG00000003996/ENSFHEG00000015564/ENSFHEG00000005848/ENSFHEG00000019981/ENSFHEG00000002610/ENSFHEG00000014195/ENSFHEG00000018943/ENSFHEG00000022616/ENSFHEG00000007661/ENSFHEG00000003466/ENSFHEG00000002272/ENSFHEG00000008696/ENSFHEG00000011546/ENSFHEG00000000939/ENSFHEG00000016023/ENSFHEG00000021528/ENSFHEG00000014293/ENSFHEG00000006306/ENSFHEG00000002397","12":"0.6105269","_rn_":"GO:0006811"},{"1":"GO:0006412","2":"GO:0006412: translation","3":"229","4":"-0.4212058","5":"-1.649893","6":"9.938816e-05","7":"4.102246e-03","8":"4.102246e-03","9":"7703","10":"tags=71%, list=40%, signal=43%","11":"ENSFHEG00000011032/ENSFHEG00000006763/ENSFHEG00000004562/ENSFHEG00000021820/ENSFHEG00000016755/ENSFHEG00000019528/ENSFHEG00000020694/ENSFHEG00000014055/ENSFHEG00000018959/ENSFHEG00000015054/ENSFHEG00000018050/ENSFHEG00000004575/ENSFHEG00000018232/ENSFHEG00000022444/ENSFHEG00000006145/ENSFHEG00000007872/ENSFHEG00000016859/ENSFHEG00000010344/ENSFHEG00000003042/ENSFHEG00000020646/ENSFHEG00000002357/ENSFHEG00000004052/ENSFHEG00000019585/ENSFHEG00000008768/ENSFHEG00000017230/ENSFHEG00000013459/ENSFHEG00000005347/ENSFHEG00000001285/ENSFHEG00000023082/ENSFHEG00000016164/ENSFHEG00000004165/ENSFHEG00000021729/ENSFHEG00000008998/ENSFHEG00000006406/ENSFHEG00000019280/ENSFHEG00000007108/ENSFHEG00000014813/ENSFHEG00000001385/ENSFHEG00000001812/ENSFHEG00000008785/ENSFHEG00000023106/ENSFHEG00000000203/ENSFHEG00000019043/ENSFHEG00000012201/ENSFHEG00000001180/ENSFHEG00000022287/ENSFHEG00000012666/ENSFHEG00000001013/ENSFHEG00000011267/ENSFHEG00000022875/ENSFHEG00000017083/ENSFHEG00000008153/ENSFHEG00000019557/ENSFHEG00000018419/ENSFHEG00000013412/ENSFHEG00000015611/ENSFHEG00000009770/ENSFHEG00000009674/ENSFHEG00000007025/ENSFHEG00000019364/ENSFHEG00000014391/ENSFHEG00000021722/ENSFHEG00000021218/ENSFHEG00000020816/ENSFHEG00000011386/ENSFHEG00000017706/ENSFHEG00000021371/ENSFHEG00000012296/ENSFHEG00000002505/ENSFHEG00000008343/ENSFHEG00000016636/ENSFHEG00000000987/ENSFHEG00000010978/ENSFHEG00000010672/ENSFHEG00000010406/ENSFHEG00000012964/ENSFHEG00000017754/ENSFHEG00000015425/ENSFHEG00000021489/ENSFHEG00000010405/ENSFHEG00000007837/ENSFHEG00000023451/ENSFHEG00000015082/ENSFHEG00000017861/ENSFHEG00000018673/ENSFHEG00000013642/ENSFHEG00000004769/ENSFHEG00000021842/ENSFHEG00000000576/ENSFHEG00000002777/ENSFHEG00000016172/ENSFHEG00000015527/ENSFHEG00000001361/ENSFHEG00000006859/ENSFHEG00000011673/ENSFHEG00000020810/ENSFHEG00000006122/ENSFHEG00000018360/ENSFHEG00000000205/ENSFHEG00000009134/ENSFHEG00000002154/ENSFHEG00000007399/ENSFHEG00000003210/ENSFHEG00000016374/ENSFHEG00000005395/ENSFHEG00000008898/ENSFHEG00000009336/ENSFHEG00000021179/ENSFHEG00000022887/ENSFHEG00000007729/ENSFHEG00000010653/ENSFHEG00000021406/ENSFHEG00000002097/ENSFHEG00000005855/ENSFHEG00000017908/ENSFHEG00000021143/ENSFHEG00000022153/ENSFHEG00000007473/ENSFHEG00000018535/ENSFHEG00000016569/ENSFHEG00000014518/ENSFHEG00000022081/ENSFHEG00000007732/ENSFHEG00000004270/ENSFHEG00000003126/ENSFHEG00000009211/ENSFHEG00000018917/ENSFHEG00000002153/ENSFHEG00000007507/ENSFHEG00000017368/ENSFHEG00000002184/ENSFHEG00000011849/ENSFHEG00000021877/ENSFHEG00000001825/ENSFHEG00000019826/ENSFHEG00000018810/ENSFHEG00000007607/ENSFHEG00000022624/ENSFHEG00000006746/ENSFHEG00000001486/ENSFHEG00000002192/ENSFHEG00000005331/ENSFHEG00000008856/ENSFHEG00000022227/ENSFHEG00000015521/ENSFHEG00000014807/ENSFHEG00000016348/ENSFHEG00000015359/ENSFHEG00000018829/ENSFHEG00000007519/ENSFHEG00000003291/ENSFHEG00000006596/ENSFHEG00000018811/ENSFHEG00000019075/ENSFHEG00000012439/ENSFHEG00000005603/ENSFHEG00000001257/ENSFHEG00000015116/ENSFHEG00000005117/ENSFHEG00000011259/ENSFHEG00000013858/ENSFHEG00000017452","12":"0.5384341","_rn_":"GO:0006412"},{"1":"GO:0016757","2":"GO:0016757: glycosyltransferase activit...","3":"215","4":"0.3706165","5":"1.631884","6":"4.651984e-04","7":"1.449137e-02","8":"1.449137e-02","9":"4105","10":"tags=35%, list=21%, signal=28%","11":"ENSFHEG00000019272/ENSFHEG00000011240/ENSFHEG00000003604/ENSFHEG00000008195/ENSFHEG00000011108/ENSFHEG00000004509/ENSFHEG00000022471/ENSFHEG00000018545/ENSFHEG00000003607/ENSFHEG00000017911/ENSFHEG00000013296/ENSFHEG00000010807/ENSFHEG00000003923/ENSFHEG00000003592/ENSFHEG00000014969/ENSFHEG00000018697/ENSFHEG00000005657/ENSFHEG00000004759/ENSFHEG00000000195/ENSFHEG00000021054/ENSFHEG00000015977/ENSFHEG00000013166/ENSFHEG00000014960/ENSFHEG00000010851/ENSFHEG00000004315/ENSFHEG00000021346/ENSFHEG00000022964/ENSFHEG00000015287/ENSFHEG00000019305/ENSFHEG00000011929/ENSFHEG00000022127/ENSFHEG00000016216/ENSFHEG00000013601/ENSFHEG00000019020/ENSFHEG00000015759/ENSFHEG00000021031/ENSFHEG00000000419/ENSFHEG00000008766/ENSFHEG00000019654/ENSFHEG00000003717/ENSFHEG00000017508/ENSFHEG00000018664/ENSFHEG00000015391/ENSFHEG00000007314/ENSFHEG00000022808/ENSFHEG00000023415/ENSFHEG00000021901/ENSFHEG00000005428/ENSFHEG00000010223/ENSFHEG00000023100/ENSFHEG00000012240/ENSFHEG00000020242/ENSFHEG00000020930/ENSFHEG00000015337/ENSFHEG00000006133/ENSFHEG00000013411/ENSFHEG00000002280/ENSFHEG00000017678/ENSFHEG00000002100/ENSFHEG00000012756/ENSFHEG00000008989/ENSFHEG00000021533/ENSFHEG00000001403/ENSFHEG00000011347/ENSFHEG00000022463/ENSFHEG00000003638/ENSFHEG00000013619/ENSFHEG00000002982/ENSFHEG00000016970/ENSFHEG00000003447/ENSFHEG00000010755/ENSFHEG00000021918/ENSFHEG00000018942/ENSFHEG00000008536/ENSFHEG00000020747/ENSFHEG00000007368","12":"0.4984931","_rn_":"GO:0016757"},{"1":"GO:0007155","2":"GO:0007155: cell adhesion","3":"340","4":"0.3462535","5":"1.578215","6":"6.638379e-05","7":"2.962152e-03","8":"2.962152e-03","9":"4321","10":"tags=39%, list=23%, signal=31%","11":"ENSFHEG00000013516/ENSFHEG00000014866/ENSFHEG00000021335/ENSFHEG00000007698/ENSFHEG00000006796/ENSFHEG00000022147/ENSFHEG00000013927/ENSFHEG00000014681/ENSFHEG00000010495/ENSFHEG00000008356/ENSFHEG00000003262/ENSFHEG00000004823/ENSFHEG00000022453/ENSFHEG00000014487/ENSFHEG00000018530/ENSFHEG00000002640/ENSFHEG00000013776/ENSFHEG00000017646/ENSFHEG00000003272/ENSFHEG00000006656/ENSFHEG00000004447/ENSFHEG00000002509/ENSFHEG00000020952/ENSFHEG00000010638/ENSFHEG00000008950/ENSFHEG00000006751/ENSFHEG00000007286/ENSFHEG00000013753/ENSFHEG00000011586/ENSFHEG00000008082/ENSFHEG00000016886/ENSFHEG00000013722/ENSFHEG00000023434/ENSFHEG00000013740/ENSFHEG00000006346/ENSFHEG00000007008/ENSFHEG00000006543/ENSFHEG00000017607/ENSFHEG00000018421/ENSFHEG00000007019/ENSFHEG00000017893/ENSFHEG00000019368/ENSFHEG00000009681/ENSFHEG00000015032/ENSFHEG00000003449/ENSFHEG00000013888/ENSFHEG00000000096/ENSFHEG00000006632/ENSFHEG00000017577/ENSFHEG00000018316/ENSFHEG00000020793/ENSFHEG00000005040/ENSFHEG00000001621/ENSFHEG00000019172/ENSFHEG00000006940/ENSFHEG00000018076/ENSFHEG00000006526/ENSFHEG00000018417/ENSFHEG00000009726/ENSFHEG00000016489/ENSFHEG00000007688/ENSFHEG00000003624/ENSFHEG00000003454/ENSFHEG00000016888/ENSFHEG00000008776/ENSFHEG00000018646/ENSFHEG00000006042/ENSFHEG00000017675/ENSFHEG00000021827/ENSFHEG00000011947/ENSFHEG00000011939/ENSFHEG00000003523/ENSFHEG00000006499/ENSFHEG00000017387/ENSFHEG00000020045/ENSFHEG00000001634/ENSFHEG00000003922/ENSFHEG00000020535/ENSFHEG00000015096/ENSFHEG00000006220/ENSFHEG00000003204/ENSFHEG00000013724/ENSFHEG00000001553/ENSFHEG00000006572/ENSFHEG00000004980/ENSFHEG00000000550/ENSFHEG00000006678/ENSFHEG00000013874/ENSFHEG00000017318/ENSFHEG00000005703/ENSFHEG00000006925/ENSFHEG00000010445/ENSFHEG00000020823/ENSFHEG00000017461/ENSFHEG00000002471/ENSFHEG00000022953/ENSFHEG00000017343/ENSFHEG00000018475/ENSFHEG00000021355/ENSFHEG00000016713/ENSFHEG00000023374/ENSFHEG00000001424/ENSFHEG00000019666/ENSFHEG00000018473/ENSFHEG00000022313/ENSFHEG00000017565/ENSFHEG00000017494/ENSFHEG00000017480/ENSFHEG00000010675/ENSFHEG00000005252/ENSFHEG00000014275/ENSFHEG00000010694/ENSFHEG00000008838/ENSFHEG00000009587/ENSFHEG00000000482/ENSFHEG00000017238/ENSFHEG00000021950/ENSFHEG00000003024/ENSFHEG00000012711/ENSFHEG00000007172/ENSFHEG00000002999/ENSFHEG00000010067/ENSFHEG00000014164/ENSFHEG00000013494/ENSFHEG00000006695/ENSFHEG00000018001/ENSFHEG00000017415/ENSFHEG00000006930/ENSFHEG00000015568/ENSFHEG00000008718/ENSFHEG00000003222/ENSFHEG00000014396/ENSFHEG00000008493/ENSFHEG00000019014","12":"0.5384341","_rn_":"GO:0007155"},{"1":"GO:1990904","2":"GO:1990904: ribonucleoprotein complex","3":"205","4":"-0.3959021","5":"-1.558107","6":"1.132351e-03","7":"2.890543e-02","8":"2.890543e-02","9":"7214","10":"tags=68%, list=38%, signal=43%","11":"ENSFHEG00000012375/ENSFHEG00000015979/ENSFHEG00000010344/ENSFHEG00000020130/ENSFHEG00000002357/ENSFHEG00000004095/ENSFHEG00000004052/ENSFHEG00000002248/ENSFHEG00000019585/ENSFHEG00000017230/ENSFHEG00000005347/ENSFHEG00000023082/ENSFHEG00000016164/ENSFHEG00000004165/ENSFHEG00000021729/ENSFHEG00000008998/ENSFHEG00000006406/ENSFHEG00000007108/ENSFHEG00000014813/ENSFHEG00000008862/ENSFHEG00000008785/ENSFHEG00000016764/ENSFHEG00000012201/ENSFHEG00000001180/ENSFHEG00000003605/ENSFHEG00000000905/ENSFHEG00000012496/ENSFHEG00000012666/ENSFHEG00000001013/ENSFHEG00000011267/ENSFHEG00000017083/ENSFHEG00000008153/ENSFHEG00000019557/ENSFHEG00000011863/ENSFHEG00000015395/ENSFHEG00000019482/ENSFHEG00000018419/ENSFHEG00000009770/ENSFHEG00000010298/ENSFHEG00000009674/ENSFHEG00000019364/ENSFHEG00000014391/ENSFHEG00000016925/ENSFHEG00000021722/ENSFHEG00000011386/ENSFHEG00000012296/ENSFHEG00000016636/ENSFHEG00000000987/ENSFHEG00000010978/ENSFHEG00000012964/ENSFHEG00000016954/ENSFHEG00000015425/ENSFHEG00000021489/ENSFHEG00000010405/ENSFHEG00000023451/ENSFHEG00000000761/ENSFHEG00000015082/ENSFHEG00000017861/ENSFHEG00000016205/ENSFHEG00000018673/ENSFHEG00000013642/ENSFHEG00000004769/ENSFHEG00000021842/ENSFHEG00000005903/ENSFHEG00000000576/ENSFHEG00000016172/ENSFHEG00000015527/ENSFHEG00000000431/ENSFHEG00000001361/ENSFHEG00000006859/ENSFHEG00000011673/ENSFHEG00000020810/ENSFHEG00000014168/ENSFHEG00000002174/ENSFHEG00000006122/ENSFHEG00000018360/ENSFHEG00000003767/ENSFHEG00000009134/ENSFHEG00000002154/ENSFHEG00000007399/ENSFHEG00000017602/ENSFHEG00000003210/ENSFHEG00000008898/ENSFHEG00000009336/ENSFHEG00000021179/ENSFHEG00000014921/ENSFHEG00000022887/ENSFHEG00000021406/ENSFHEG00000005855/ENSFHEG00000013987/ENSFHEG00000017908/ENSFHEG00000007473/ENSFHEG00000003268/ENSFHEG00000016569/ENSFHEG00000000656/ENSFHEG00000004627/ENSFHEG00000010443/ENSFHEG00000014518/ENSFHEG00000022081/ENSFHEG00000007732/ENSFHEG00000003126/ENSFHEG00000009211/ENSFHEG00000019757/ENSFHEG00000018917/ENSFHEG00000002153/ENSFHEG00000007507/ENSFHEG00000020631/ENSFHEG00000016772/ENSFHEG00000019723/ENSFHEG00000017368/ENSFHEG00000002184/ENSFHEG00000011849/ENSFHEG00000007278/ENSFHEG00000011422/ENSFHEG00000019826/ENSFHEG00000018810/ENSFHEG00000017457/ENSFHEG00000007607/ENSFHEG00000022624/ENSFHEG00000006746/ENSFHEG00000002192/ENSFHEG00000008856/ENSFHEG00000022227/ENSFHEG00000015521/ENSFHEG00000016348/ENSFHEG00000015359/ENSFHEG00000021155/ENSFHEG00000018829/ENSFHEG00000007519/ENSFHEG00000003291/ENSFHEG00000006596/ENSFHEG00000018811/ENSFHEG00000019075/ENSFHEG00000019674/ENSFHEG00000005603/ENSFHEG00000013710/ENSFHEG00000012925/ENSFHEG00000005117/ENSFHEG00000012029","12":"0.4550599","_rn_":"GO:1990904"},{"1":"GO:0007186","2":"GO:0007186: G protein-coupled receptor ...","3":"440","4":"-0.3527729","5":"-1.479690","6":"2.270654e-04","7":"8.330779e-03","8":"8.330779e-03","9":"1473","10":"tags=18%, list=8%, signal=17%","11":"ENSFHEG00000009313/ENSFHEG00000003654/ENSFHEG00000021192/ENSFHEG00000017260/ENSFHEG00000021178/ENSFHEG00000019995/ENSFHEG00000005691/ENSFHEG00000022386/ENSFHEG00000008227/ENSFHEG00000014052/ENSFHEG00000014089/ENSFHEG00000007174/ENSFHEG00000015274/ENSFHEG00000014201/ENSFHEG00000012963/ENSFHEG00000015340/ENSFHEG00000020482/ENSFHEG00000019178/ENSFHEG00000005574/ENSFHEG00000008249/ENSFHEG00000012187/ENSFHEG00000002990/ENSFHEG00000006478/ENSFHEG00000016490/ENSFHEG00000011825/ENSFHEG00000000300/ENSFHEG00000000903/ENSFHEG00000016106/ENSFHEG00000004062/ENSFHEG00000016236/ENSFHEG00000010132/ENSFHEG00000008943/ENSFHEG00000016032/ENSFHEG00000005022/ENSFHEG00000002749/ENSFHEG00000010331/ENSFHEG00000003212/ENSFHEG00000012739/ENSFHEG00000015278/ENSFHEG00000009283/ENSFHEG00000005073/ENSFHEG00000021630/ENSFHEG00000019955/ENSFHEG00000019615/ENSFHEG00000003498/ENSFHEG00000022995/ENSFHEG00000012792/ENSFHEG00000012637/ENSFHEG00000013920/ENSFHEG00000002627/ENSFHEG00000009381/ENSFHEG00000015272/ENSFHEG00000022768/ENSFHEG00000019465/ENSFHEG00000019256/ENSFHEG00000005124/ENSFHEG00000017169/ENSFHEG00000012300/ENSFHEG00000004517/ENSFHEG00000014365/ENSFHEG00000005288/ENSFHEG00000005362/ENSFHEG00000002660/ENSFHEG00000004274/ENSFHEG00000019942/ENSFHEG00000012590/ENSFHEG00000013638/ENSFHEG00000020337/ENSFHEG00000002871/ENSFHEG00000002642/ENSFHEG00000023083/ENSFHEG00000004108/ENSFHEG00000000474/ENSFHEG00000010541/ENSFHEG00000003999/ENSFHEG00000005737/ENSFHEG00000000239/ENSFHEG00000005389","12":"0.5188481","_rn_":"GO:0007186"},{"1":"GO:0016491","2":"GO:0016491: oxidoreductase activity","3":"395","4":"0.3103481","5":"1.434177","6":"4.198872e-04","7":"1.333142e-02","8":"1.333142e-02","9":"2232","10":"tags=20%, list=12%, signal=18%","11":"ENSFHEG00000011110/ENSFHEG00000005538/ENSFHEG00000000630/ENSFHEG00000007598/ENSFHEG00000019231/ENSFHEG00000015275/ENSFHEG00000000059/ENSFHEG00000011955/ENSFHEG00000021517/ENSFHEG00000020321/ENSFHEG00000001972/ENSFHEG00000009000/ENSFHEG00000009760/ENSFHEG00000017658/ENSFHEG00000011105/ENSFHEG00000018613/ENSFHEG00000009949/ENSFHEG00000002338/ENSFHEG00000010343/ENSFHEG00000004227/ENSFHEG00000004904/ENSFHEG00000009672/ENSFHEG00000015059/ENSFHEG00000000672/ENSFHEG00000004066/ENSFHEG00000009446/ENSFHEG00000018257/ENSFHEG00000005049/ENSFHEG00000023167/ENSFHEG00000003444/ENSFHEG00000000212/ENSFHEG00000006871/ENSFHEG00000003360/ENSFHEG00000011252/ENSFHEG00000004097/ENSFHEG00000002196/ENSFHEG00000001645/ENSFHEG00000023169/ENSFHEG00000004212/ENSFHEG00000002763/ENSFHEG00000003044/ENSFHEG00000001904/ENSFHEG00000020038/ENSFHEG00000004959/ENSFHEG00000014021/ENSFHEG00000003229/ENSFHEG00000003142/ENSFHEG00000007534/ENSFHEG00000010123/ENSFHEG00000020179/ENSFHEG00000006743/ENSFHEG00000009775/ENSFHEG00000004249/ENSFHEG00000001290/ENSFHEG00000010833/ENSFHEG00000021521/ENSFHEG00000015063/ENSFHEG00000013241/ENSFHEG00000020538/ENSFHEG00000021115/ENSFHEG00000002190/ENSFHEG00000011364/ENSFHEG00000007662/ENSFHEG00000010718/ENSFHEG00000015142/ENSFHEG00000021425/ENSFHEG00000023266/ENSFHEG00000019251/ENSFHEG00000013094/ENSFHEG00000001338/ENSFHEG00000008992/ENSFHEG00000003594/ENSFHEG00000018900/ENSFHEG00000008315/ENSFHEG00000018131/ENSFHEG00000009396/ENSFHEG00000016001/ENSFHEG00000022696/ENSFHEG00000013611","12":"0.4984931","_rn_":"GO:0016491"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="visualization" class="level3" data-number="23.4.3">
+<h3 data-number="23.4.3" class="anchored" data-anchor-id="visualization"><span class="header-section-number">23.4.3</span> Visualization</h3>
+<p>Now that we’ve got our results, there are some helpful visualizations we can do. Most of this is covered in <a href="https://yulab-smu.top/biomedical-knowledge-mining-book/enrichplot.html">this helpful page</a> by the package author.</p>
+<section id="dotplots" class="level4" data-number="23.4.3.1">
+<h4 data-number="23.4.3.1" class="anchored" data-anchor-id="dotplots"><span class="header-section-number">23.4.3.1</span> Dotplots</h4>
+<p>Dotplots are a common approach. For the ORA results, the x-axis below is the <code>GeneRatio</code>, which is the fraction of genes in the category that are DE (35/953 = 0.037 for “visual perception”).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(kcdose_enrich) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>If we make the figure from the GSEA results, then GeneRatio is actually something completely different: the fraction of genes in the category that are found in the “leading edge” subset. The leading-edge genes are the ones in the “enriched” part of the log2 fold change distribution (either to the left or the right of the peak in the enrichment score).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(kcdose_gsea) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="upset-plots" class="level4" data-number="23.4.3.2">
+<h4 data-number="23.4.3.2" class="anchored" data-anchor-id="upset-plots"><span class="header-section-number">23.4.3.2</span> Upset plots</h4>
+<p>We can also make upset plots. These show genes that are shared by different combinations of GO terms. For the GSEA version, instead of just a count, you get the distribution of log2 fold changes. These are only for the “leading edge” genes in each category.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">upsetplot</span>(kcdose_enrich) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">upsetplot</span>(kcdose_gsea) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ridgeplots" class="level4" data-number="23.4.3.3">
+<h4 data-number="23.4.3.3" class="anchored" data-anchor-id="ridgeplots"><span class="header-section-number">23.4.3.3</span> Ridgeplots</h4>
+<p>A ridgeplot is an excellent way to see the distribution of log2 fold changes for enriched categories, though beware that the smoothed distributions may be a little misleading for categories without many genes. Unfortunately the function does not have an easy way to manipulate the y-axis text size, but if you wanted to mess with it, you could get the underlying function with <code>enrichplot:::ridgeplot.gseaResult</code> and edit it yourself!</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ridgeplot</span>(kcdose_gsea, <span class="at">label_format=</span><span class="dv">50</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Picking joint bandwidth of 0.246</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gene-concept-network" class="level4" data-number="23.4.3.4">
+<h4 data-number="23.4.3.4" class="anchored" data-anchor-id="gene-concept-network"><span class="header-section-number">23.4.3.4</span> Gene-concept network</h4>
+<p>This network plot can help us (a little better than the upset plot) understand how our enriched terms and the genes tagged with them relate to each other. This works similarly for both the ORA and GSEA results. Nodes are either genes or GO terms, and edges connect genes to GO terms.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cnetplot</span>(kcdose_enrich, <span class="at">showCategory=</span><span class="dv">10</span>, <span class="at">foldChange=</span>l2fcvec,<span class="at">node_label_size =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="enrichment-map" class="level4" data-number="23.4.3.5">
+<h4 data-number="23.4.3.5" class="anchored" data-anchor-id="enrichment-map"><span class="header-section-number">23.4.3.5</span> Enrichment map</h4>
+<p>The enrichment map is another network diagram, but it only contains our terms. It can also be constructed from ORA or GSEA results. In this case the network edges are inferred through DE (or presumably for GSEA leading edge) genes shared among terms by the function <code>pairwise_termsim()</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">emapplot</span>(<span class="fu">pairwise_termsim</span>(kcdose_enrich),<span class="at">node_label_size =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_4_enrichment_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../../07_1-3_chapters/rnseq_erkc/scripts/quarto_chapters/07_3_differential_expression.html" class="pagination-link" aria-label="Differential Expression Analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Differential Expression Analysis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../../08_0_writing.html" class="pagination-link" aria-label="Writing Reports">
+        <span class="nav-page-text">Writing Reports</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
