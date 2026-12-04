@@ -23,7 +23,7 @@ If you've got RStudio open, you should close that project **without saving** the
 
 As we work through the next three chapters, use the following code chunks as the basis for a script you create in RStudio to reproduce the entire analysis. In the next module, we'll learn how to create documents of mixed text and code that we can render into reports explaining data and results. 
 
-Before we get started, make sure you've got the directory `results/03_align/samtools_stats` from Xanadu in your local project directory. It contains some of our alignment QC data from `samtools stats` in tabular form that we didn't use in the last chapter, but need now. 
+Before we get started, make sure you've got the directory `results/03_align/samtools_stats` from Mantis in your local project directory. It contains some of our alignment QC data from `samtools stats` in tabular form that we didn't use in the last chapter, but need now. 
 
 ## Initial QC of count data
 

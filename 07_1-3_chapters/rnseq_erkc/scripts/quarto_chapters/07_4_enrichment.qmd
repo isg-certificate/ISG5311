@@ -132,18 +132,18 @@ To get the annotation information from ENSEMBL, we're going to use the package [
 
 ### Setting up a biomaRt dataset
 
-The first thing we need to do is point to a version of the ensembl database we want to access. We're working with v112. We can list the versions like this:
+The first thing we need to do is point to a version of the ensembl database we want to access. We're working with v114. We can list the versions like this:
 
 ```{r}
 library(biomaRt)
 listEnsemblArchives()
 ```
 
-We can see the url for v112 is `https://may2024.archive.ensembl.org`. Each ENSEMBL archive actually contains several databases, or "marts". We can list them like this:
+We can see the url for v114 is `https://may2025.archive.ensembl.org`. Each ENSEMBL archive actually contains several databases, or "marts". We can list them like this:
 
 ```r
 # this code isn't being run here because of connectivity issues at the time of compilation. 
-ensemblhost <- "https://may2024.archive.ensembl.org"
+ensemblhost <- "https://may2025.archive.ensembl.org"
 listMarts(host=ensemblhost)
 ```
 
@@ -154,8 +154,8 @@ We want the gene database, so we're going to select it:
   # mart <- useMart(biomart="ENSEMBL_MART_ENSEMBL", host=ensemblhost)
   # mart <- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", mirror = "useast")
     # select a mirror: 'www', 'uswest', 'useast', 'asia'
-ensemblhost <- "https://may2024.archive.ensembl.org"
-mart <- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", mirror = "useast")
+ensemblhost <- "https://may2025.archive.ensembl.org"
+mart <- useMart(biomart = "ENSEMBL_MART_ENSEMBL", host=ensemblhost)
 ```
 
 Within each database are datasets centered on each species. You can list them with `listDatasets(mart)`, but there are 214, so we won't write them all out here:
@@ -188,7 +188,7 @@ Now we can create an object for our dataset.
   # store dataset name
 killidata <- searchDatasets(mart,pattern="heteroclitus")[1,1]
 	# select a mirror: 'www', 'uswest', 'useast', 'asia'
-killi_mart <- useEnsembl(biomart = "ENSEMBL_MART_ENSEMBL", dataset = killidata, mirror = "useast")
+killi_mart <- useMart(biomart = "ENSEMBL_MART_ENSEMBL", host = ensemblhost, dataset = killidata)
 ```
 
 ### Querying the biomaRt dataset
@@ -219,13 +219,13 @@ We are going to extract attributes: gene names, inferred transcript length (long
 ann <- getBM(
   filter="ensembl_gene_id",
   value=rownames(kcdose),
-  attributes=c("ensembl_gene_id","description","transcript_length"),
+  attributes=c("ensembl_gene_id","external_gene_name","description","transcript_length"),
   mart=killi_mart
   )
 
 # pick only the longest transcript for each gene ID
 ann <- group_by(ann, ensembl_gene_id) %>% 
-  summarize(.,description=unique(description),transcript_length=max(transcript_length)) %>%
+  summarize(.,description=unique(description),external_gene_name=unique(external_gene_name),transcript_length=max(transcript_length)) %>%
   as.data.frame()
 
 # get GO term info
@@ -233,12 +233,12 @@ ann <- group_by(ann, ensembl_gene_id) %>%
 go_ann <- getBM(
   filter="ensembl_gene_id",
   value=rownames(kcdose),
-  attributes=c("ensembl_gene_id","description","go_id","name_1006","namespace_1003"),
+  attributes=c("ensembl_gene_id","external_gene_name","description","go_id","name_1006","namespace_1003"),
   mart=killi_mart
   )
 ```
 
-The `ann` object is now a table with three columns:
+The `ann` object is now a table with four columns:
 
 ```{r}
 # ignore rows with empty gene descriptions
@@ -251,7 +251,7 @@ The go_ann object:
 head(go_ann)
 ```
 
-Column 3 is the GO term, column 4 is the description of the term, column 5 is the type of term. 
+Column 4 is the GO term, column 5 is the description of the term, column 6 is the type of term. 
 
 ## Trolling through our gene list
 
@@ -272,7 +272,7 @@ If we look at the description column something immediately jumps out at us. Amon
 
     The cytochrome P450 (CYP) enzymes are membrane-bound hemoproteins that play a pivotal role in the detoxification of xenobiotics, cellular metabolism and homeostasis.
 
-If we start looking up these top 10 differentially regulated genes we'll see there is already quite a bit known about many of them (with the exception perhaps of hepcidin) with respect to toxicant exposure, and that they are all already known to be upregulated to aryl-hydrocarbon receptor signaling in response to various types of nasty chemicals. 
+If we start looking up these top 10 differentially regulated genes we'll see there is already quite a bit known about many of them (with the exception perhaps of hepcidin) with respect to toxicant exposure, and that they are all already known to be upregulated by aryl-hydrocarbon receptor signaling in response to various types of nasty chemicals. 
 
 We can look at the [comparative toxicogenomics database](https://ctdbase.org), which will allow us to search by chemical or gene for known connections. We can look at [reactome](https://reactome.org), a pathway database. Or we can just dig into the literature. 
 
@@ -331,9 +331,9 @@ genes <- rownames(kcdose[which(kcdose$padj < 0.1),])
 # get ENSEMBL gene IDs for universe (all genes with non-NA padj passed independent filtering)
 univ <- rownames(kcdose[!is.na(kcdose$padj),])
 # pull out the columns of go_ann containing GO IDs and descriptions, keep only unique entries. 
-gonames <- unique(go_ann[,c(3,4)]) %>% unique()
+gonames <- unique(go_ann[,c(4,5)]) %>% unique()
 # truncate GO descriptions if you want (for cleaner plotting lataer)
-# gonames[,2] <- sapply(substring(gonames[,2],1,27), FUN=function(x){if(nchar(x) == 27){x <- paste(x,"...",sep="")}; x})
+gonames[,2] <- paste(gonames[,1], ": ", sapply(substring(gonames[,2],1,27), FUN=function(x){if(nchar(x) == 27){x <- paste(x,"...",sep="")}; x}),sep="")
 ```
 
 Now we can run the `enricher()` function: 
@@ -342,7 +342,7 @@ Now we can run the `enricher()` function:
 kcdose_enrich <- enricher(
   gene=genes,
   universe=univ,
-  TERM2GENE=go_ann[,c(3,1)],
+  TERM2GENE=go_ann[,c(4,1)],
   TERM2NAME=gonames
 )
 ```
@@ -376,7 +376,7 @@ Now we're ready to run the `GSEA()` function, providing the term-to-gene mapping
 ```{r}
 kcdose_gsea <- GSEA(
   geneList=l2fcvec,
-  TERM2GENE=go_ann[,c(3,1)],
+  TERM2GENE=go_ann[,c(4,1)],
   TERM2NAME=gonames
 ) 
 ```
@@ -412,13 +412,13 @@ Now that we've got our results, there are some helpful visualizations we can do.
 Dotplots are a common approach. For the ORA results, the x-axis below is the `GeneRatio`, which is the fraction of genes in the category that are DE (35/953 = 0.037 for "visual perception"). 
 
 ```{r}
-dotplot(kcdose_enrich)
+dotplot(kcdose_enrich) + theme(axis.text.y = element_text(size = 8))
 ```
 
 If we make the figure from the GSEA results, then GeneRatio is actually something completely different: the fraction of genes in the category that are found in the "leading edge" subset. The leading-edge genes are the ones in the "enriched" part of the log2 fold change distribution (either to the left or the right of the peak in the enrichment score). 
 
 ```{r}
-dotplot(kcdose_gsea)
+dotplot(kcdose_gsea) + theme(axis.text.y = element_text(size = 8))
 ```
 
 
@@ -428,11 +428,13 @@ dotplot(kcdose_gsea)
 We can also make upset plots. These show genes that are shared by different combinations of GO terms. For the GSEA version, instead of just a count, you get the distribution of log2 fold changes. These are only for the "leading edge" genes in each category.  
 
 ```{r}
-upsetplot(kcdose_enrich)
+#| warning: false
+upsetplot(kcdose_enrich) + theme(axis.text.y = element_text(size = 8))
 ```
 
 ```{r}
-upsetplot(kcdose_gsea)
+#| warning: false
+upsetplot(kcdose_gsea) + theme(axis.text.y = element_text(size = 8))
 ```
 
 
@@ -442,7 +444,7 @@ upsetplot(kcdose_gsea)
 A ridgeplot is an excellent way to see the distribution of log2 fold changes for enriched categories, though beware that the smoothed distributions may be a little misleading for categories without many genes. Unfortunately the function does not have an easy way to manipulate the y-axis text size, but if you wanted to mess with it, you could get the underlying function with `enrichplot:::ridgeplot.gseaResult` and edit it yourself!
 
 ```{r}
-ridgeplot(kcdose_gsea,label_format=30)
+ridgeplot(kcdose_gsea, label_format=50) + theme(axis.text.y = element_text(size = 8))
 ```
 
 #### Gene-concept network
@@ -450,17 +452,16 @@ ridgeplot(kcdose_gsea,label_format=30)
 This network plot can help us (a little better than the upset plot) understand how our enriched terms and the genes tagged with them relate to each other. This works similarly for both the ORA and GSEA results. Nodes are either genes or GO terms, and edges connect genes to GO terms. 
 
 ```{r}
-cnetplot(kcdose_enrich, showCategory=10, foldChange=l2fcvec, cex_label_gene=0.5)
+cnetplot(kcdose_enrich, showCategory=10, foldChange=l2fcvec,node_label_size = 3)
 ```
 
-<!--
+
 #### Enrichment map
 
 The enrichment map is another network diagram, but it only contains our terms. It can also be constructed from ORA or GSEA results. In this case the network edges are inferred through DE (or presumably for GSEA leading edge) genes shared among terms by the function `pairwise_termsim()`.  
 
 ```{r}
-#| include: false
-#| eval: false
-emapplot(pairwise_termsim(kcdose_enrich))
+#| include: true
+#| eval: true
+emapplot(pairwise_termsim(kcdose_enrich),node_label_size = 3)
 ```
--->

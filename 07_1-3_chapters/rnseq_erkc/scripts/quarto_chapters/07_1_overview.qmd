@@ -31,7 +31,7 @@ git clone https://github.com/isg-certificate/rnaseq.git
 
 Or you can also download it as a zip file and decompress it using the "code" button on the [repository page itself](https://github.com/isg-certificate/rnaseq/tree/main)
 
-We're suggesting you do this to keep the project organized in a consistent way and so that you can ultimately keep all the code for the entire analysis in one place. This may make some more sense next semester when we start using Git/GitHub formally. Once you have the scripts downloaded, create the analogous "results" directory, and copy the count directory and the samtools stats output to the same directories as on Xanadu. 
+We're suggesting you do this to keep the project organized in a consistent way and so that you can ultimately keep all the code for the entire analysis in one place. This may make some more sense next semester when we start using Git/GitHub formally. Once you have the scripts downloaded, create the analogous "results" directory, and copy the count directory and the samtools stats output to the same directories as on Mantis. 
 
 In the end, you should have a directory that looks like this:
 
@@ -120,9 +120,9 @@ In the end, you should have a directory that looks like this:
 
 Start a new RStudio project in the directory `scripts/05_R_analysis/`. The paths specified in the code chunks below are relative to that directory. If you do this successfully, you should be able to run all the code chunks locally without having to edit anything. 
 
-Alternatively, you can *not copy anything*, connect your computer to Xanadu's file system, and start the RStudio project there. This has the benefit of keeping all your R code right there on Xanadu, and the downside of causing annoying problems with RStudio whenever your connection to Xanadu closes. 
+Alternatively, you can *not copy anything*, connect your computer to Mantis's file system, and start the RStudio project there. This has the benefit of keeping all your R code right there on Mantis, and the downside of causing annoying problems with RStudio whenever your connection to Mantis closes. 
 
-A third alternative is to start RStudio server on Xanadu and ssh tunnel in. We're not going to get into that here, but if you're feeling ambitious you can find documentation on how to do that at the UConn CBC github documentation wiki. 
+A third alternative is to start RStudio server on Mantis and ssh tunnel in. We're not going to get into that here, but if you're feeling ambitious you can find documentation on how to do that at the UConn CBC github documentation wiki. 
 
 If all this seems confusing, there is a demo video in HuskyCT. 
 
